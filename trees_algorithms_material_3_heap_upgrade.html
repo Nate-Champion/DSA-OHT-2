@@ -1,0 +1,3457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trees &amp; Algorithms — Material 3 Visual Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MATERIAL 3 — DARK THEME TOKENS
+   ============================================================ */
+:root{
+  /* primary */
+  --md-primary:#C3C7FF;
+  --md-on-primary:#1B1F5B;
+  --md-primary-container:#33367F;
+  --md-on-primary-container:#E0E0FF;
+  /* secondary */
+  --md-secondary:#C4C6DD;
+  --md-on-secondary:#2D2F42;
+  --md-secondary-container:#434559;
+  --md-on-secondary-container:#E0E1F9;
+  /* tertiary */
+  --md-tertiary:#6FF7E4;
+  --md-on-tertiary:#003731;
+  --md-tertiary-container:#005048;
+  --md-on-tertiary-container:#7AF8E6;
+  /* error */
+  --md-error:#FFB4AB;
+  --md-on-error:#690005;
+  --md-error-container:#93000A;
+  --md-on-error-container:#FFDAD6;
+  /* neutral surfaces */
+  --md-surface:#111318;
+  --md-on-surface:#E2E2E9;
+  --md-surface-variant:#45464F;
+  --md-on-surface-variant:#C6C6D0;
+  --md-outline:#8E9099;
+  --md-outline-variant:#3A3D45;
+  --md-surface-container-lowest:#0C0E13;
+  --md-surface-container-low:#191C20;
+  --md-surface-container:#1D2024;
+  --md-surface-container-high:#282A2F;
+  --md-surface-container-highest:#33353A;
+  /* custom accent for transient highlights */
+  --md-attention:#F5C26B;
+
+  --r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:28px; --r-full:9999px;
+  --e1:0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.16);
+  --e2:0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.16);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+
+body{
+  font-family:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background-color:var(--md-surface);
+  background-image:radial-gradient(1100px 620px at 50% -18%, rgba(195,199,255,.07), transparent 72%);
+  background-attachment:fixed;
+  color:var(--md-on-surface);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app{max-width:1240px;margin:0 auto;padding:0 16px 96px}
+
+/* ============================================================
+   TOP APP BAR
+   ============================================================ */
+.appbar{padding:24px 4px 4px;text-align:center}
+.appbar h1{
+  margin:0;
+  font-size:22px;line-height:28px;font-weight:400;letter-spacing:0;
+  color:var(--md-on-surface);
+}
+.appbar p{
+  margin:4px 0 0;
+  font-size:14px;line-height:20px;letter-spacing:.25px;
+  color:var(--md-on-surface-variant);
+}
+
+/* ============================================================
+   PRIMARY TABS
+   ============================================================ */
+.m3-tabs{
+  display:flex;
+  margin:12px 0 24px;
+  border-bottom:1px solid var(--md-outline-variant);
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.m3-tabs::-webkit-scrollbar{display:none}
+.m3-tab{
+  position:relative;
+  flex:1 1 0;
+  min-width:118px;
+  height:48px;
+  padding:0 16px;
+  border:none;
+  background:transparent;
+  color:var(--md-on-surface-variant);
+  font-family:inherit;
+  font-size:14px;font-weight:500;letter-spacing:.1px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.m3-tab::before{
+  content:"";position:absolute;inset:0;
+  background:currentColor;opacity:0;transition:opacity .15s;
+}
+.m3-tab:hover::before{opacity:.08}
+.m3-tab:active::before{opacity:.12}
+.m3-tab[aria-selected="true"]{color:var(--md-primary)}
+.m3-tab[aria-selected="true"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:var(--md-primary);
+  border-radius:3px 3px 0 0;
+}
+
+/* ============================================================
+   PANELS + CARDS
+   ============================================================ */
+.panel{display:none}
+.panel.active{display:block;animation:fade .3s cubic-bezier(.2,0,0,1)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.m3-card{
+  background:var(--md-surface-container);
+  border-radius:var(--r-md);
+  padding:16px 20px 20px;
+  box-shadow:var(--e1);
+}
+.m3-card + .m3-card{margin-top:16px}
+
+.card-title{
+  margin:0 0 16px;
+  font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;
+  color:var(--md-on-surface);
+}
+.card-sub{
+  margin:0 0 16px;
+  font-size:13px;line-height:20px;letter-spacing:.2px;
+  color:var(--md-on-surface-variant);
+}
+.section-label{
+  display:block;
+  margin:0 0 12px;
+  font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--md-on-surface-variant);
+}
+
+.split{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:16px;
+  margin-top:16px;
+  align-items:start;
+}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* ============================================================
+   COMPARE GRID & TABLE
+   ============================================================ */
+.compare-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+  margin-top:16px;
+  align-items:stretch;
+}
+@media(max-width:1040px){.compare-grid{grid-template-columns:1fr}}
+
+.compare-card{
+  display:flex;
+  flex-direction:column;
+  margin-top:0 !important;
+}
+.compare-card .m3-banner{
+  min-height:84px;
+  font-size:12.5px;
+  line-height:19px;
+  padding:12px 14px;
+  margin-top:12px;
+  flex:1 1 auto;
+}
+.compare-card .viz{
+  padding:4px 0 8px;
+}
+.compare-card .stat strong{
+  font-size:18px;
+  line-height:24px;
+}
+.compare-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:var(--r-full);
+  font-family:'Roboto Mono',monospace;
+  font-size:11px;
+  font-weight:500;
+  background:var(--md-secondary-container);
+  color:var(--md-on-secondary-container);
+  margin-left:auto;
+}
+.compare-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.compare-head h3{
+  margin:0;
+  font-size:15px;
+  font-weight:500;
+  color:var(--md-on-surface);
+}
+
+.cmp-table-wrap{
+  overflow-x:auto;
+  border-radius:var(--r-sm);
+  border:1px solid var(--md-outline-variant);
+}
+.cmp-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+  font-size:13px;
+  line-height:20px;
+}
+.cmp-table th, .cmp-table td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--md-outline-variant);
+  vertical-align:top;
+}
+.cmp-table tr:last-child th, .cmp-table tr:last-child td{
+  border-bottom:none;
+}
+.cmp-table thead th{
+  background:var(--md-surface-container-high);
+  color:var(--md-primary);
+  font-weight:500;
+  font-size:12px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.cmp-table tbody th{
+  color:var(--md-on-surface-variant);
+  font-weight:500;
+  background:var(--md-surface-container-low);
+  width:170px;
+}
+.cmp-table td strong{
+  font-family:'Roboto Mono',monospace;
+  color:var(--md-tertiary);
+  font-weight:500;
+}
+
+/* ============================================================
+   TEXT FIELD (M3 FILLED)
+   ============================================================ */
+.m3-field{
+  position:relative;
+  display:block;
+  flex:1 1 300px;
+  min-width:200px;
+}
+.m3-field input, .m3-field select{
+  width:100%;
+  height:56px;
+  padding:24px 16px 8px;
+  border:none;
+  border-bottom:1px solid var(--md-on-surface-variant);
+  border-radius:var(--r-xs) var(--r-xs) 0 0;
+  background:var(--md-surface-container-highest);
+  color:var(--md-on-surface);
+  font-family:'Roboto Mono',ui-monospace,Menlo,monospace;
+  font-size:15px;letter-spacing:.2px;
+  outline:none;
+  transition:background .15s, border-color .15s;
+}
+.m3-field select{cursor:pointer}
+.m3-field input::placeholder{color:transparent}
+.m3-field input:hover, .m3-field select:hover{background:#3B3E44}
+.m3-field input:focus, .m3-field select:focus{
+  border-bottom:2px solid var(--md-primary);
+  padding-bottom:7px;
+}
+.m3-field .field-label{
+  position:absolute;
+  left:16px;
+  top:16px;
+  font-size:15px;line-height:24px;letter-spacing:.2px;
+  color:var(--md-on-surface-variant);
+  pointer-events:none;
+  transform-origin:left top;
+  transition:top .15s cubic-bezier(.2,0,0,1), transform .15s cubic-bezier(.2,0,0,1), color .15s;
+}
+.m3-field input:focus ~ .field-label,
+.m3-field input:not(:placeholder-shown) ~ .field-label,
+.m3-field select ~ .field-label{
+  top:8px;
+  transform:scale(.8);
+}
+.m3-field input:focus ~ .field-label,
+.m3-field select:focus ~ .field-label{color:var(--md-primary)}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.m3-btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:40px;
+  padding:0 24px;
+  border:none;
+  border-radius:var(--r-full);
+  font-family:inherit;
+  font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:box-shadow .2s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.m3-btn::after{
+  content:"";position:absolute;inset:0;
+  background:currentColor;opacity:0;transition:opacity .15s;pointer-events:none;
+}
+.m3-btn:hover::after{opacity:.08}
+.m3-btn:focus-visible::after{opacity:.10}
+.m3-btn:active::after{opacity:.12}
+
+.m3-btn--filled{background:var(--md-primary);color:var(--md-on-primary)}
+.m3-btn--filled:hover{box-shadow:var(--e1)}
+
+.m3-btn--tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+
+.m3-btn--outlined{
+  background:transparent;
+  color:var(--md-primary);
+  border:1px solid var(--md-outline);
+  padding:0 22px;
+}
+
+.m3-btn--text{
+  background:transparent;
+  color:var(--md-primary);
+  padding:0 14px;
+}
+
+/* ============================================================
+   CONTROL ROWS
+   ============================================================ */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:12px}
+
+.counter{
+  font-family:'Roboto Mono',monospace;
+  font-size:12px;line-height:16px;font-weight:500;letter-spacing:.3px;
+  padding:8px 14px;
+  border-radius:var(--r-full);
+  background:var(--md-surface-container-high);
+  color:var(--md-on-surface-variant);
+  font-variant-numeric:tabular-nums;
+}
+
+.speed{
+  display:flex;align-items:center;gap:12px;
+  margin-left:auto;
+  font-size:12px;line-height:16px;letter-spacing:.4px;
+  color:var(--md-on-surface-variant);
+}
+
+/* ============================================================
+   SLIDER (M3)
+   ============================================================ */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:116px;height:32px;
+  background:transparent;
+  cursor:pointer;
+  outline:none;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:2px;
+  background:linear-gradient(to right,
+    var(--md-primary) 0 var(--p,50%),
+    var(--md-outline-variant) var(--p,50%) 100%);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  margin-top:-8px;
+  background:var(--md-primary);
+  border:none;
+  transition:box-shadow .15s;
+}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(195,199,255,.12)}
+input[type=range]::-moz-range-track{
+  height:4px;border-radius:2px;background:var(--md-outline-variant);
+}
+input[type=range]::-moz-range-progress{
+  height:4px;border-radius:2px;background:var(--md-primary);
+}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;border:none;background:var(--md-primary);
+}
+
+/* ============================================================
+   VISUALISATION SURFACES
+   ============================================================ */
+.viz{padding:4px 12px 12px}
+.viz svg{display:block;width:100%;height:auto}
+#bstSvg{height:clamp(280px,42vh,430px)}
+#avlSvg{height:clamp(300px,46vh,480px)}
+#rbtSvg{height:clamp(300px,46vh,500px)}
+#primSvg{max-height:520px}
+
+.legend{
+  display:flex;flex-wrap:wrap;gap:6px 18px;
+  justify-content:center;
+  margin-top:14px;
+}
+.legend span{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;line-height:16px;letter-spacing:.4px;
+  color:var(--md-on-surface-variant);
+}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+/* ============================================================
+   TREE NODE COLOURS
+   ============================================================ */
+.bst-edge,.rbt-edge{stroke:var(--md-outline-variant);stroke-width:2;stroke-linecap:round;transition:stroke .3s}
+
+.bst-node,.rbt-node{transition:opacity .35s ease}
+.bst-node circle,.rbt-node circle{transition:fill .3s, stroke .3s, stroke-width .3s}
+.bst-node.hi circle,.rbt-node.hi circle{
+  stroke:var(--md-attention) !important;
+  stroke-width:4 !important;
+}
+
+.node-label{
+  fill:#F2F3F8;font-size:15px;font-weight:500;text-anchor:middle;pointer-events:none;
+  font-family:'Roboto Mono',ui-monospace,Menlo,monospace;
+}
+.node-badge{
+  fill:var(--md-on-surface-variant);font-size:11px;font-weight:500;text-anchor:middle;
+  pointer-events:none;
+  font-family:'Roboto Mono',ui-monospace,Menlo,monospace;
+}
+
+/* ============================================================
+   STEP LOG
+   ============================================================ */
+.log-list{
+  list-style:none;margin:0;padding:0;
+  max-height:480px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--md-outline-variant) transparent;
+}
+.log-list::-webkit-scrollbar{width:6px}
+.log-list::-webkit-scrollbar-thumb{background:var(--md-outline-variant);border-radius:3px}
+
+.log-item{
+  display:flex;gap:10px;
+  padding:10px 12px;
+  border-radius:var(--r-sm);
+  font-size:13px;line-height:20px;letter-spacing:.2px;
+  color:var(--md-on-surface-variant);
+  cursor:pointer;
+  transition:background .15s, color .15s, opacity .15s;
+  margin-bottom:2px;
+}
+.log-item:hover{background:var(--md-surface-container-high)}
+.log-item.current{
+  background:var(--md-secondary-container);
+  color:var(--md-on-secondary-container);
+}
+.log-item.past{opacity:.45}
+.log-item .num{
+  flex:none;
+  font-family:'Roboto Mono',monospace;
+  font-size:11px;line-height:20px;font-weight:500;
+  min-width:16px;text-align:right;
+  opacity:.65;
+}
+.log-item b{font-weight:700;color:var(--md-primary)}
+.log-item.current b{color:var(--md-tertiary)}
+
+/* ============================================================
+   RULE / INFO TILES
+   ============================================================ */
+.rules{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.rule{
+  background:var(--md-surface-container-high);
+  border-radius:var(--r-sm);
+  padding:12px 14px;
+  font-size:13px;line-height:20px;letter-spacing:.2px;
+  color:var(--md-on-surface-variant);
+}
+.rule b{
+  display:block;
+  margin-bottom:4px;
+  font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--md-primary);
+}
+.rule em{font-style:normal;font-weight:500;color:var(--md-tertiary)}
+.rule strong{color:var(--md-on-surface);font-weight:500}
+.rule code{
+  font-family:'Roboto Mono',monospace;font-size:12px;
+  background:var(--md-surface-container-highest);
+  padding:1px 5px;border-radius:var(--r-xs);
+}
+
+/* ============================================================
+   TRAVERSAL OUTPUT
+   ============================================================ */
+.trav-out{
+  display:flex;flex-wrap:wrap;gap:6px;
+  align-items:flex-start;
+  min-height:52px;
+  padding:12px;
+  border-radius:var(--r-sm);
+  background:var(--md-surface-container-lowest);
+}
+.trav-out .placeholder{
+  font-size:13px;line-height:20px;color:var(--md-on-surface-variant);opacity:.7;
+}
+.tok{
+  font-family:'Roboto Mono',monospace;
+  font-size:12px;line-height:16px;font-weight:500;
+  padding:7px 12px;
+  border-radius:var(--r-full);
+  background:var(--md-secondary-container);
+  color:var(--md-on-secondary-container);
+  animation:pop .25s cubic-bezier(.2,0,0,1);
+}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ============================================================
+   TONAL BANNER
+   ============================================================ */
+.m3-banner{
+  padding:16px;
+  border-radius:var(--r-md);
+  background:var(--md-primary-container);
+  color:var(--md-on-primary-container);
+  font-size:13.5px;line-height:21px;letter-spacing:.2px;
+  min-height:96px;
+}
+.m3-banner b{color:var(--md-tertiary);font-weight:700}
+
+/* ============================================================
+   STATS + CHIPS
+   ============================================================ */
+.stat-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.stat{
+  flex:1 1 110px;
+  padding:12px 14px;
+  border-radius:var(--r-sm);
+  background:var(--md-surface-container-high);
+}
+.stat span{
+  display:block;
+  font-size:11px;line-height:16px;font-weight:500;letter-spacing:.5px;
+  text-transform:uppercase;
+  color:var(--md-on-surface-variant);
+  margin-bottom:2px;
+}
+.stat strong{
+  font-family:'Roboto Mono',monospace;
+  font-size:20px;line-height:28px;font-weight:400;
+  color:var(--md-tertiary);
+  font-variant-numeric:tabular-nums;
+}
+
+.chip-row{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chip-row li{
+  font-family:'Roboto Mono',monospace;
+  font-size:12px;line-height:16px;font-weight:500;
+  padding:7px 12px;
+  border-radius:var(--r-sm);
+  border:1px solid var(--md-outline-variant);
+  background:transparent;
+  color:var(--md-on-surface-variant);
+}
+
+/* ============================================================
+   PRIM GRAPH
+   ============================================================ */
+.pg-edge{
+  stroke:var(--md-outline-variant);
+  stroke-width:2.5;
+  stroke-linecap:round;
+  transition:stroke .3s, stroke-width .3s, filter .3s;
+}
+.pg-edge.mst{
+  stroke:var(--md-tertiary);
+  stroke-width:4.5;
+  filter:drop-shadow(0 0 6px rgba(111,247,228,.55));
+}
+.pg-edge.chosen{
+  stroke:var(--md-attention);
+  stroke-width:4.5;
+  stroke-dasharray:8 6;
+  animation:dash 1s linear infinite;
+  filter:drop-shadow(0 0 8px rgba(245,194,107,.6));
+}
+@keyframes dash{to{stroke-dashoffset:-28}}
+
+.pg-weight{
+  fill:#A9ABB3;
+  font-family:'Roboto Mono',monospace;
+  font-size:13px;font-weight:700;
+  text-anchor:middle;
+  pointer-events:none;
+  paint-order:stroke;
+  stroke:var(--md-surface);
+  stroke-width:6px;
+  stroke-linejoin:round;
+  transition:fill .3s;
+}
+.pg-weight.mst{fill:var(--md-tertiary)}
+.pg-weight.chosen{fill:var(--md-attention)}
+
+.pg-node circle{
+  fill:var(--md-surface-container-high);
+  stroke:var(--md-outline);
+  stroke-width:2.5;
+  transition:fill .3s, stroke .3s, stroke-width .3s;
+}
+.pg-node text{
+  fill:var(--md-on-surface);
+  font-family:'Roboto Mono',monospace;
+  font-size:16px;font-weight:700;
+  text-anchor:middle;
+  pointer-events:none;
+  transition:fill .3s;
+}
+.pg-node.in-tree circle{
+  fill:#00463F;
+  stroke:var(--md-tertiary);
+  stroke-width:3;
+}
+.pg-node.in-tree text{fill:#C8FFF7}
+.pg-node.new circle{
+  stroke:var(--md-attention);
+  stroke-width:4.5;
+}
+.pg-node:hover circle{stroke:var(--md-primary)}
+
+/* Hashing table — clear index/value columns and collision-chain cards */
+.hash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+.hash-cell{background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);border-radius:14px;overflow:hidden;min-width:0}
+.hash-cell-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--md-surface-container-high);font-size:12px;color:var(--md-on-surface-variant);font-weight:700;letter-spacing:.04em}
+.hash-cell-body{min-height:62px;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.hash-key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:7px 10px;border-radius:9px;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);font-family:'Roboto Mono',monospace;font-weight:700}
+.hash-arrow{color:var(--md-on-surface-variant);font-size:17px}
+.hash-empty{color:var(--md-on-surface-variant);opacity:.55;font-family:'Roboto Mono',monospace}
+.hash-trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}
+.hash-trace-item{padding:10px 12px;border:1px solid var(--md-outline-variant);border-radius:10px;background:var(--md-surface-container-low);font-size:13px;line-height:1.5}
+.hash-trace-item b{color:var(--md-tertiary)}
+@media(max-width:620px){.hash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ============================================================
+   SORTING VISUALISER
+   ============================================================ */
+.sort-algos{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sort-algo-btn[aria-pressed="true"]{
+  background:var(--md-primary-container);
+  color:var(--md-on-primary-container);
+  border-color:var(--md-primary);
+}
+.sort-stage{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:clamp(4px, 1vw, 10px);
+  height:clamp(220px, 34vh, 320px);
+  padding:28px 12px 10px;
+  border-radius:var(--r-sm);
+  background:var(--md-surface-container-lowest);
+  overflow-x:auto;
+}
+.sort-bar-wrap{
+  flex:1 1 0;
+  min-width:24px;
+  max-width:62px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:6px;
+}
+.sort-bar-val{
+  font-family:'Roboto Mono',monospace;
+  font-size:12px;
+  font-weight:500;
+  color:var(--md-on-surface-variant);
+  font-variant-numeric:tabular-nums;
+  transition:color .2s;
+}
+.sort-bar{
+  width:100%;
+  min-height:10px;
+  border-radius:var(--r-sm) var(--r-sm) var(--r-xs) var(--r-xs);
+  background:var(--md-surface-container-highest);
+  border:1px solid var(--md-outline);
+  transition:height .28s cubic-bezier(.2,0,0,1), background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.sort-bar-idx{
+  font-family:'Roboto Mono',monospace;
+  font-size:10px;
+  color:var(--md-outline);
+  font-variant-numeric:tabular-nums;
+}
+.sort-bar-wrap.compare .sort-bar{
+  background:rgba(245,194,107,.24);
+  border-color:var(--md-attention);
+  box-shadow:0 0 12px rgba(245,194,107,.28);
+}
+.sort-bar-wrap.compare .sort-bar-val{color:var(--md-attention)}
+.sort-bar-wrap.swap .sort-bar{
+  background:rgba(255,180,171,.28);
+  border-color:var(--md-error);
+  box-shadow:0 0 12px rgba(255,180,171,.32);
+}
+.sort-bar-wrap.swap .sort-bar-val{color:var(--md-error)}
+.sort-bar-wrap.pivot .sort-bar{
+  background:rgba(195,199,255,.28);
+  border-color:var(--md-primary);
+  box-shadow:0 0 12px rgba(195,199,255,.32);
+}
+.sort-bar-wrap.pivot .sort-bar-val{color:var(--md-primary)}
+.sort-bar-wrap.sorted .sort-bar{
+  background:rgba(111,247,228,.22);
+  border-color:var(--md-tertiary);
+}
+.sort-bar-wrap.sorted .sort-bar-val{color:var(--md-tertiary)}
+
+
+/* Heap visualiser */
+#heapSvg{width:100%;height:auto;overflow:visible}
+.heap-edge{stroke:var(--md-outline);stroke-width:2}
+.heap-node{fill:var(--md-primary-container);stroke:var(--md-primary);stroke-width:2}
+.heap-node.changed{fill:#F5C26B;stroke:#FFE0A3}
+.heap-node-text{fill:var(--md-on-primary-container);font:700 15px 'Roboto Mono',monospace;text-anchor:middle;dominant-baseline:middle}
+.heap-node-text.changed{fill:#302000}
+.heap-array-item{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:8px;margin:3px;border:1px solid var(--md-outline);border-radius:9px;background:var(--md-surface-container-high);font-family:'Roboto Mono',monospace}
+.heap-array-item.root{background:var(--md-primary-container);border-color:var(--md-primary)}
+.heap-mode.active{background:var(--md-secondary-container);border-color:var(--md-primary)}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== APP BAR ===================== -->
+  <header class="appbar">
+    <h1>Trees &amp; Algorithms</h1>
+    <p>Binary trees · BST · AVL · Red–Black · Prim · Kruskal · Dijkstra · Compare · Hashing · Sorting (Quick · Bubble · Insertion · Selection) · Min Heap · Max Heap</p>
+  </header>
+
+  <!-- ===================== TABS ===================== -->
+  <nav class="m3-tabs" role="tablist">
+    <button class="m3-tab" role="tab" aria-selected="true" data-tab="bst">Trees &amp; Traversals</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="heap">Heap Trees</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="avl">AVL Tree</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="rbt">Red–Black Tree</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="prim">Prim</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="kruskal">Kruskal</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="dijkstra">Dijkstra</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="compare">Compare</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="hashing">Hashing</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="sorting">Sorting</button>
+  </nav>
+
+  <main>
+
+  <!-- ============================================================
+       PANEL 1 — BST + TRAVERSALS
+       ============================================================ -->
+  <section class="panel active" id="panel-bst">
+
+    <div class="m3-card">
+      <h2 class="card-title">Build a binary search tree</h2>
+      <div class="row">
+        <label class="m3-field">
+          <input type="text" id="bstInput" placeholder=" " value="100,20,200,10,30,150,300" />
+          <span class="field-label">Numbers</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="bstBuild">Build</button>
+        <button class="m3-btn m3-btn--text" id="bstReset">Reset</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="m3-btn m3-btn--outlined" data-trav="inorder">Inorder</button>
+        <button class="m3-btn m3-btn--outlined" data-trav="preorder">Preorder</button>
+        <button class="m3-btn m3-btn--outlined" data-trav="postorder">Postorder</button>
+        <button class="m3-btn m3-btn--outlined" data-trav="level">Level order</button>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="bstSvg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid meet">
+          <g id="bstEdges"></g>
+          <g id="bstNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#2A2D33;border:1px solid #8E9099"></i>Not visited</span>
+          <span><i style="background:#33367F;border:1px solid #C3C7FF"></i>Already output</span>
+          <span><i style="background:#F5C26B"></i>Current node</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">Traversal output</span>
+        <div class="trav-out" id="bstOut"><span class="placeholder">—</span></div>
+        <div class="m3-banner" id="bstMsg" style="margin-top:16px">
+          Build a tree, then pick a traversal to animate it node by node.
+        </div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Tree vocabulary</span>
+      <div class="rules">
+        <div class="rule"><b>Root</b>The topmost node — no parent. A non-empty tree has exactly one.</div>
+        <div class="rule"><b>Parent / Child</b>An immediate predecessor is the parent; immediate successors are children.</div>
+        <div class="rule"><b>Leaf</b>A node with no children (an <em>external</em> node).</div>
+        <div class="rule"><b>Internal node</b>A node with at least one child.</div>
+        <div class="rule"><b>Siblings</b>Children of the same parent.</div>
+        <div class="rule"><b>Ancestor / Descendant</b>Everything on the path from the root down to a node are its ancestors; everything below it are descendants.</div>
+        <div class="rule"><b>Level</b>Number of edges from the root. The root sits at level 0.</div>
+        <div class="rule"><b>Height</b>Length of the longest path from a node down to a leaf.</div>
+        <div class="rule"><b>Subtree</b>Any node together with all of its descendants.</div>
+        <div class="rule"><b>Degree</b>Number of children — at most 2 in a binary tree.</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Types of binary trees</span>
+      <div class="rules">
+        <div class="rule"><b>Balanced</b>For every node the left and right subtree heights differ by at most 1.</div>
+        <div class="rule"><b>Complete</b>All levels full except possibly the last, filled left → right.</div>
+        <div class="rule"><b>Full / Strict</b>Every node has either 0 or 2 children.</div>
+        <div class="rule"><b>Almost complete</b>Children are added left-first; each level fills before the next begins.</div>
+        <div class="rule"><b>Perfect</b>All leaves on the same level, every internal node has 2 children. Perfect ⇒ full + complete + balanced.</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Depth-first traversals</span>
+      <div class="rules">
+        <div class="rule"><b>Inorder · L–Root–R</b>Left subtree, then the node, then the right subtree. On a BST this yields the keys in <em>sorted order</em>.</div>
+        <div class="rule"><b>Preorder · Root–L–R</b>The node first, then left, then right. Useful for copying or serialising a tree.</div>
+        <div class="rule"><b>Postorder · L–R–Root</b>Children before the parent. Useful for deleting a tree bottom-up.</div>
+        <div class="rule"><b>Level order · BFS</b>Level 0, then level 1, then level 2 … implemented with a <em>queue</em>.</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Binary search tree rules</span>
+      <div class="rules">
+        <div class="rule"><b>Rule 1</b>The left subtree holds only keys <em>smaller</em> than the node's key.</div>
+        <div class="rule"><b>Rule 2</b>The right subtree holds only keys <em>greater</em> than the node's key.</div>
+        <div class="rule"><b>Rule 3</b>Both subtrees are themselves BSTs (recursive property).</div>
+        <div class="rule"><b>Rule 4</b>No duplicate keys — or a fixed duplicate-handling policy.</div>
+        <div class="rule"><b>Cost</b>Search, insert, delete, min, max, floor, ceil all run in <em>O(h)</em>. A degenerate chain makes h = n.</div>
+        <div class="rule"><b>Why self-balance</b>AVL and red–black trees keep h = O(log n), turning every operation into O(log n).</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">BFS vs DFS</span>
+      <div class="rules">
+        <div class="rule"><b>BFS</b>Uses a <em>queue</em> (FIFO). Builds the tree level by level. Great for shortest paths in unweighted graphs.</div>
+        <div class="rule"><b>DFS</b>Uses a <em>stack</em> or recursion (LIFO). Dives as deep as possible before backtracking.</div>
+        <div class="rule"><b>Memory</b>BFS may hold a whole level; DFS holds only the current path.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PANEL — BINARY HEAPS
+       ============================================================ -->
+  <section class="panel" id="panel-heap">
+    <div class="m3-card">
+      <h2 class="card-title">Heap tree visualiser</h2>
+      <p class="muted">A heap is a complete binary tree. The array representation stores the same tree level by level.</p>
+      <div class="row">
+        <label class="m3-field" style="min-width:220px;flex:1">
+          <input type="text" id="heapInput" placeholder=" " value="40,20,35,10,15,30,25" />
+          <span class="field-label">Numbers (comma-separated)</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="heapBuild">Build heap</button>
+        <button class="m3-btn m3-btn--text" id="heapReset">Reset</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="m3-btn m3-btn--outlined heap-mode active" data-mode="min">Min heap</button>
+        <button class="m3-btn m3-btn--outlined heap-mode" data-mode="max">Max heap</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="m3-card viz">
+        <div class="section-label">Heap as a binary tree</div>
+        <svg id="heapSvg" viewBox="0 0 680 350" preserveAspectRatio="xMidYMid meet" style="min-height:260px"></svg>
+        <div class="legend">
+          <span><i style="background:#33367F;border:1px solid #C3C7FF"></i>Heap node</span>
+          <span><i style="background:#F5C26B"></i>Recently changed</span>
+        </div>
+      </div>
+      <div class="m3-card">
+        <span class="section-label">Array representation</span>
+        <div id="heapArray" class="trav-out"><span class="placeholder">—</span></div>
+        <div class="m3-banner" id="heapStatus" style="margin-top:14px">Build a heap or insert a value to begin.</div>
+        <div class="section-label" style="margin-top:18px">Operation trace</div>
+        <ol id="heapTrace" style="padding-left:22px;line-height:1.8"><li>Waiting for an operation.</li></ol>
+      </div>
+    </div>
+    <div class="m3-card">
+      <h2 class="card-title">Insert and delete</h2>
+      <div class="row">
+        <label class="m3-field" style="min-width:130px;flex:1">
+          <input id="heapValue" type="number" placeholder=" " />
+          <span class="field-label">Value</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="heapInsert">Insert</button>
+        <button class="m3-btn m3-btn--outlined" id="heapDeleteRoot">Delete root</button>
+        <button class="m3-btn m3-btn--outlined" id="heapDeleteValue">Delete value</button>
+      </div>
+      <p class="muted" style="margin-top:12px">Delete root removes the minimum in a min heap or maximum in a max heap. Delete value removes the first matching value.</p>
+    </div>
+    <div class="m3-card">
+      <h2 class="card-title">Heap rules &amp; index formulas</h2>
+      <div class="rules">
+        <div class="rule"><b>Min heap</b>Every parent is less than or equal to its children. The smallest value is at the root.</div>
+        <div class="rule"><b>Max heap</b>Every parent is greater than or equal to its children. The largest value is at the root.</div>
+        <div class="rule"><b>Complete tree</b>All levels are full except possibly the last, which is filled from left to right.</div>
+        <div class="rule"><b>Array storage</b>For a zero-based index i: left child = 2i+1, right child = 2i+2, parent = floor((i−1)/2).</div>
+        <div class="rule"><b>Insertion</b>Append at the next open leaf, then sift / bubble up while the heap property is violated.</div>
+        <div class="rule"><b>Delete root</b>Move the last item to the root, remove the last slot, then sift / heapify down by swapping with the higher-priority child.</div>
+        <div class="rule"><b>Build heap</b>Bottom-up heapify starts at the last non-leaf node and sifts down to the root.</div>
+      </div>
+      <h3 style="margin-top:22px">Operation complexity</h3>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Operation</th><th>Min heap</th><th>Max heap</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Peek root</td><td>O(1)</td><td>O(1)</td><td>Root holds min / max</td></tr>
+          <tr><td>Insert</td><td>O(log n)</td><td>O(log n)</td><td>Bubble up at most the height</td></tr>
+          <tr><td>Delete root</td><td>O(log n)</td><td>O(log n)</td><td>Heapify down</td></tr>
+          <tr><td>Delete known value</td><td>O(n)</td><td>O(n)</td><td>Find is O(n), then repair O(log n)</td></tr>
+          <tr><td>Build heap</td><td>O(n)</td><td>O(n)</td><td>Bottom-up heapify</td></tr>
+          <tr><td>Search arbitrary value</td><td>O(n)</td><td>O(n)</td><td>No full sorted order</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">A heap is not a binary search tree: siblings and subtrees are not necessarily sorted. Only the parent-child priority rule is guaranteed.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANEL 2 — AVL
+       ============================================================ -->
+  <section class="panel" id="panel-avl">
+
+    <div class="m3-card">
+      <h2 class="card-title">Insert into an AVL tree and watch it rebalance</h2>
+      <div class="row">
+        <label class="m3-field">
+          <input type="text" id="avlInput" placeholder=" " value="10,20,30,15,25,5,12,35,40" />
+          <span class="field-label">Numbers</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="avlBuild">Build</button>
+        <button class="m3-btn m3-btn--text" id="avlReset">Reset</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="m3-btn m3-btn--outlined" id="avlPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="avlPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="avlNext">Next</button>
+        <span class="counter" id="avlCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="avlSpeed" min="280" max="2200" step="40" value="1100" />
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="avlSvg" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet">
+          <g id="avlEdges"></g>
+          <g id="avlNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#103833;border:1px solid #6FF7E4"></i>Balanced</span>
+          <span><i style="background:#5C1114;border:1px solid #FFB4AB"></i>Out of balance</span>
+          <span><i style="background:#F5C26B"></i>Being examined</span>
+          <span style="opacity:.8">small label = balance factor</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">Step-by-step explanation</span>
+        <ol class="log-list" id="avlLog"></ol>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">What makes a tree an AVL tree?</span>
+      <div class="rules">
+        <div class="rule"><b>Self-balancing BST</b>Named after <em>Adelson-Velsky and Landis</em>. For every node, the left and right subtree heights differ by at most 1.</div>
+        <div class="rule"><b>Balance factor</b>BF(node) = height(left) − height(right). Allowed values <em>−1, 0, +1</em>.</div>
+        <div class="rule"><b>Height bound</b>Held at O(log n). Max nodes at height H is 2<sup>H+1</sup> − 1.</div>
+        <div class="rule"><b>Operations</b>Search, insert and delete are all O(log n). Insertion and deletion also perform rotations.</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">The four rotation cases</span>
+      <div class="rules">
+        <div class="rule"><b>LL · Left-Left</b>Inserted into the <em>left</em> subtree of the <em>left</em> child → a single <em>right rotation</em>.</div>
+        <div class="rule"><b>RR · Right-Right</b>Inserted into the <em>right</em> subtree of the <em>right</em> child → a single <em>left rotation</em>.</div>
+        <div class="rule"><b>LR · Left-Right</b>Inserted into the <em>right</em> subtree of the <em>left</em> child → left-rotate the child, then right-rotate the node.</div>
+        <div class="rule"><b>RL · Right-Left</b>Inserted into the <em>left</em> subtree of the <em>right</em> child → right-rotate the child, then left-rotate the node.</div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">AVL vs Red–Black</span>
+      <div class="rules">
+        <div class="rule"><b>AVL is stricter</b>Height difference ≤ 1 gives a shorter, bushier tree and faster lookups.</div>
+        <div class="rule"><b>More rotations</b>The strict rule means AVL insertion and deletion perform more rotations.</div>
+        <div class="rule"><b>Red–Black is looser</b>Height ≤ 2·log₂(n+1). Fewer rotations, faster updates — that's why C++ <code>std::map</code> and Java <code>TreeMap</code> use red–black trees.</div>
+        <div class="rule"><b>Pick AVL when</b>Reads dominate writes, in-memory dictionaries, real-time systems needing predictable O(log n).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANEL 3 — RED BLACK
+       ============================================================ -->
+  <section class="panel" id="panel-rbt">
+
+    <div class="m3-card">
+      <h2 class="card-title">Insert into a red–black tree</h2>
+      <div class="row">
+        <label class="m3-field">
+          <input type="text" id="rbtInput" placeholder=" " value="10,20,30,15,25,5,12,35,40,32,50,11" />
+          <span class="field-label">Numbers</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="rbtBuild">Build</button>
+        <button class="m3-btn m3-btn--text" id="rbtReset">Reset</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="m3-btn m3-btn--outlined" id="rbtPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="rbtPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="rbtNext">Next</button>
+        <span class="counter" id="rbtCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="rbtSpeed" min="280" max="2200" step="40" value="1050" />
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="rbtSvg" viewBox="0 0 660 320" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="redGrad" cx="34%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#FF7B72"/>
+              <stop offset="100%" stop-color="#B3261E"/>
+            </radialGradient>
+            <radialGradient id="blackGrad" cx="34%" cy="28%" r="75%">
+              <stop offset="0%" stop-color="#3C3F46"/>
+              <stop offset="100%" stop-color="#15171B"/>
+            </radialGradient>
+          </defs>
+          <g id="rbtEdges"></g>
+          <g id="rbtNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:linear-gradient(135deg,#FF7B72,#B3261E)"></i>Red node</span>
+          <span><i style="background:linear-gradient(135deg,#3C3F46,#15171B);border:1px solid #8E9099"></i>Black node</span>
+          <span><i style="background:#F5C26B"></i>Being examined</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">Step-by-step explanation</span>
+        <ol class="log-list" id="rbtLog"></ol>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">The five red–black rules</span>
+      <div class="rules">
+        <div class="rule"><b>1 · Colour</b>Every node is either <span style="color:#FFB4AB">red</span> or <span style="color:#C6C6D0">black</span>.</div>
+        <div class="rule"><b>2 · Root</b>The root is always black.</div>
+        <div class="rule"><b>3 · Leaves</b>Every null child counts as a black leaf (NIL).</div>
+        <div class="rule"><b>4 · No red-red</b>A red node can never have a red child.</div>
+        <div class="rule"><b>5 · Black height</b>Every path from a node down to a leaf contains the same number of black nodes.</div>
+        <div class="rule"><b>Why bother</b>These rules keep the height ≤ 2·log₂(n+1), so search, insert and delete are all <em>O(log n)</em>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANEL 4 — PRIM
+       ============================================================ -->
+  <section class="panel" id="panel-prim">
+
+    <div class="m3-card">
+      <h2 class="card-title">Grow a minimum spanning tree</h2>
+      <p class="card-sub">Click any vertex on the graph to restart Prim's algorithm from it.</p>
+      <div class="row">
+        <button class="m3-btn m3-btn--outlined" id="primPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="primPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="primNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="primReset">Reset</button>
+        <span class="counter" id="primCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="primSpeed" min="280" max="2200" step="40" value="1250" />
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="primSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+          <g id="pEdges"></g>
+          <g id="pNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#6FF7E4"></i>In the MST</span>
+          <span><i style="background:#F5C26B"></i>Chosen this step</span>
+          <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Vertex in tree</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">What's happening</span>
+        <div class="m3-banner" id="primMsg">Press <b>Play</b> to start.</div>
+        <div class="stat-row">
+          <div class="stat"><span>Edges in MST</span><strong id="primEdgeCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="primCost">0</strong></div>
+        </div>
+        <ul class="chip-row" id="mstList"></ul>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">How Prim's algorithm works</span>
+      <div class="rules">
+        <div class="rule"><b>Step 1</b>Start from any vertex — it forms a one-vertex tree.</div>
+        <div class="rule"><b>Step 2</b>Look at every edge with exactly <em>one</em> endpoint inside the tree.</div>
+        <div class="rule"><b>Step 3</b>Take the cheapest of those crossing edges and pull its outside vertex in.</div>
+        <div class="rule"><b>Step 4</b>Repeat until every vertex is inside — that is the minimum spanning tree. With a binary heap this runs in <strong>O(E log V)</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PANEL 5 — KRUSKAL -->
+  <section class="panel" id="panel-kruskal">
+    <div class="m3-card">
+      <h2 class="card-title">Kruskal's minimum spanning tree</h2>
+      <p class="card-sub">Sort edges by weight, then add an edge only when it connects two different components.</p>
+      <div class="row">
+        <button class="m3-btn m3-btn--outlined" id="krPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="krPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="krNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="krReset">Reset</button>
+        <span class="counter" id="krCounter">0 / 0</span>
+        <label class="speed">Speed <input type="range" id="krSpeed" min="300" max="2200" step="50" value="1100"></label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="krSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+          <g id="krGraphEdges"></g><g id="krGraphNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#6FF7E4"></i>Accepted MST edge</span>
+          <span><i style="background:#F5C26B"></i>Edge being examined</span>
+          <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Vertex</span>
+        </div>
+      </div>
+      <div class="m3-card">
+        <span class="section-label">Edges sorted by weight</span>
+        <div id="krEdges" class="chip-row"></div>
+        <div class="m3-banner" id="krMsg" style="margin-top:16px">Press Play to begin.</div>
+      </div>
+      <div class="m3-card">
+        <span class="section-label">Minimum spanning tree</span>
+        <ul class="chip-row" id="krMST"></ul>
+        <div class="stat-row">
+          <div class="stat"><span>Selected edges</span><strong id="krCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="krCost">0</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">How Kruskal's algorithm works</span>
+      <div class="rules">
+        <div class="rule"><b>1 · Sort</b>Sort all graph edges in non-decreasing order of weight.</div>
+        <div class="rule"><b>2 · Examine</b>Take the next lightest edge.</div>
+        <div class="rule"><b>3 · Avoid cycles</b>Add it only if its endpoints belong to different components. A Disjoint Set Union (Union-Find) structure efficiently checks this.</div>
+        <div class="rule"><b>4 · Finish</b>Stop after selecting V − 1 edges (for a connected graph). Typical complexity: O(E log E).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 6 — DIJKSTRA -->
+  <section class="panel" id="panel-dijkstra">
+    <div class="m3-card">
+      <h2 class="card-title">Dijkstra's shortest-path algorithm</h2>
+      <p class="card-sub">Find shortest distances from a selected source. This example uses non-negative edge weights.</p>
+      <div class="row">
+        <label class="m3-field"><input id="djSource" type="text" placeholder=" " value="A"><span class="field-label">Source vertex (A–G)</span></label>
+        <button class="m3-btn m3-btn--filled" id="djBuild">Run</button>
+        <button class="m3-btn m3-btn--outlined" id="djPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="djPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="djNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="djReset">Reset</button>
+        <span class="counter" id="djCounter">0 / 0</span>
+      </div>
+      <label class="speed">Speed <input type="range" id="djSpeed" min="300" max="2200" step="50" value="1100"></label>
+    </div>
+    <div class="m3-card viz">
+      <svg id="djSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+        <g id="djGraphEdges"></g><g id="djGraphNodes"></g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#6FF7E4"></i>Shortest-path tree edge</span>
+        <span><i style="background:#F5C26B"></i>Current vertex</span>
+        <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Visited vertex</span>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Shortest-distance table</span>
+      <div id="djTable" class="rules"></div>
+      <div class="m3-banner" id="djMsg" style="margin-top:16px">Press Run to calculate shortest paths.</div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">How Dijkstra works</span>
+      <div class="rules">
+        <div class="rule"><b>1 · Initialise</b>Set the source distance to 0 and every other distance to infinity.</div>
+        <div class="rule"><b>2 · Select</b>Choose the unvisited vertex with the smallest tentative distance.</div>
+        <div class="rule"><b>3 · Relax</b>For each neighbour, check whether distance[u] + weight(u,v) improves its current distance.</div>
+        <div class="rule"><b>4 · Repeat</b>Mark the selected vertex visited and continue until all reachable vertices are processed.</div>
+        <div class="rule"><b>Important</b>Dijkstra's algorithm does not work correctly with negative edge weights. With a binary min-heap, complexity is O((V + E) log V).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 7 — COMPARE ALL 3 SPANNING TREES -->
+  <section class="panel" id="panel-compare">
+    <div class="m3-card">
+      <h2 class="card-title">Compare all 3 spanning trees</h2>
+      <p class="card-sub">Step through Prim's MST, Kruskal's MST, and Dijkstra's Shortest-Path Tree side-by-side on the same weighted graph (vertices A–G).</p>
+      <div class="row">
+        <label class="m3-field" style="flex:0 1 180px;min-width:140px">
+          <select id="cmpSource">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+          </select>
+          <span class="field-label">Start / Source vertex</span>
+        </label>
+        <button class="m3-btn m3-btn--outlined" id="cmpPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="cmpPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="cmpNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="cmpReset">Reset</button>
+        <span class="counter" id="cmpCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="cmpSpeed" min="300" max="2200" step="50" value="1100" />
+        </label>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <!-- Card 1: Prim's MST -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Prim's MST</h3>
+          <span class="compare-badge" id="cmpPrimStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpPrimSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpPrimEdges"></g>
+            <g id="cmpPrimNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Edges in MST</span><strong id="cmpPrimCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpPrimCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpPrimMsg">Ready.</div>
+      </div>
+
+      <!-- Card 2: Kruskal's MST -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Kruskal's MST</h3>
+          <span class="compare-badge" id="cmpKrStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpKrSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpKrEdges"></g>
+            <g id="cmpKrNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Accepted edges</span><strong id="cmpKrCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpKrCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpKrMsg">Ready.</div>
+      </div>
+
+      <!-- Card 3: Dijkstra's SPT -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Dijkstra's SPT</h3>
+          <span class="compare-badge" id="cmpDjStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpDjSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpDjEdges"></g>
+            <g id="cmpDjNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Tree edges</span><strong id="cmpDjCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpDjCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpDjMsg">Ready.</div>
+      </div>
+    </div>
+
+    <div class="m3-card" style="margin-top:16px">
+      <div class="legend" style="margin-top:0">
+        <span><i style="background:#6FF7E4"></i>Tree edge (MST / SPT)</span>
+        <span><i style="background:#F5C26B"></i>Examined edge / current vertex</span>
+        <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Vertex in tree / visited</span>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Side-by-side comparison summary</span>
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Prim's MST</th>
+              <th>Kruskal's MST</th>
+              <th>Dijkstra's SPT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Goal</th>
+              <td>Connect all vertices with minimum total edge weight</td>
+              <td>Connect all vertices with minimum total edge weight</td>
+              <td>Find shortest path from source vertex to every other vertex</td>
+            </tr>
+            <tr>
+              <th>Strategy</th>
+              <td>Greedy — grow a single tree by adding the cheapest crossing edge</td>
+              <td>Greedy — sort all edges and add the lightest edge that avoids a cycle</td>
+              <td>Greedy — visit the unvisited vertex with the smallest tentative distance</td>
+            </tr>
+            <tr>
+              <th>Data Structure</th>
+              <td>Priority Queue (Binary Min-Heap)</td>
+              <td>Disjoint Set Union (Union-Find)</td>
+              <td>Priority Queue (Binary Min-Heap)</td>
+            </tr>
+            <tr>
+              <th>Time Complexity</th>
+              <td>O(E log V)</td>
+              <td>O(E log E)</td>
+              <td>O((V + E) log V)</td>
+            </tr>
+            <tr>
+              <th>Negative Weights</th>
+              <td>Allowed</td>
+              <td>Allowed</td>
+              <td>Not allowed</td>
+            </tr>
+            <tr>
+              <th>Edge Count</th>
+              <td><strong id="cmpSumPrimEdges">6</strong></td>
+              <td><strong id="cmpSumKrEdges">6</strong></td>
+              <td><strong id="cmpSumDjEdges">6</strong></td>
+            </tr>
+            <tr>
+              <th>Total Tree Weight</th>
+              <td><strong id="cmpSumPrimCost">0</strong></td>
+              <td><strong id="cmpSumKrCost">0</strong></td>
+              <td><strong id="cmpSumDjCost">0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 8 — HASHING -->
+  <section class="panel" id="panel-hashing">
+    <div class="m3-card">
+      <h2 class="card-title">Hash table laboratory</h2>
+      <p class="card-sub">Enter keys, choose a hash function and compare separate chaining with open addressing.</p>
+      <div class="row">
+        <label class="m3-field"><input id="hashKeys" type="text" placeholder=" " value="23, 43, 13, 27, 37, 33, 53"><span class="field-label">Keys (comma-separated)</span></label>
+        <label class="m3-field"><input id="hashSize" type="number" min="2" max="25" value="10" placeholder=" "><span class="field-label">Table size (n)</span></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <label class="m3-field"><select id="hashFunction"><option value="mod10">K mod 10</option><option value="modn">K mod n</option><option value="mid">Mid-square method</option><option value="fold">Folding method</option></select><span class="field-label">Hash function</span></label>
+        <label class="m3-field"><select id="hashMode"><option value="chain">Separate chaining</option><option value="linear">Linear probing</option><option value="quadratic">Quadratic probing</option><option value="double">Double hashing</option></select><span class="field-label">Collision resolution</span></label>
+        <button class="m3-btn m3-btn--filled" id="hashBuild">Build table</button>
+        <button class="m3-btn m3-btn--text" id="hashReset">Reset</button>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Hash table</span>
+      <div id="hashTable" class="rules"></div>
+      <div class="m3-banner" id="hashMsg" style="margin-top:16px">Build a table to see where each key is stored.</div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Hashing concepts</span>
+      <div class="rules">
+        <div class="rule"><b>Hash table</b>An array-based structure that maps keys to table indices using a hash function.</div>
+        <div class="rule"><b>K mod 10</b>Use the remainder after dividing K by 10. The index range is 0–9.</div>
+        <div class="rule"><b>K mod n</b>Use the remainder after dividing K by the table size n.</div>
+        <div class="rule"><b>Mid-square</b>Square the key, then extract the middle digit(s) and reduce to a valid table index.</div>
+        <div class="rule"><b>Folding</b>Split the key into equal-sized parts, add the parts, then reduce modulo n.</div>
+        <div class="rule"><b>Separate chaining</b>Each table index stores a collection (commonly a linked list) of all keys hashing to that index.</div>
+        <div class="rule"><b>Open addressing</b>All keys stay inside the table. On collision, probe alternative slots until an empty slot is found.</div>
+        <div class="rule"><b>Linear probing</b>Try h(k), h(k)+1, h(k)+2, … (mod n). Simple, but can cause primary clustering.</div>
+        <div class="rule"><b>Quadratic probing</b>Try h(k)+i² (mod n). It reduces primary clustering, though a probe sequence may not visit every slot.</div>
+        <div class="rule"><b>Double hashing</b>Use a second hash function as the step size: (h₁(k)+i·h₂(k)) mod n.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 9 — SORTING -->
+  <section class="panel" id="panel-sorting">
+    <div class="m3-card">
+      <h2 class="card-title">Sorting algorithm visualiser</h2>
+      <div class="row">
+        <label class="m3-field">
+          <input type="text" id="sortInput" placeholder=" " value="38, 12, 54, 7, 29, 46, 18, 63, 21" />
+          <span class="field-label">Numbers (comma-separated)</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="sortBuild">Build</button>
+        <button class="m3-btn m3-btn--tonal" id="sortRandom">Randomize</button>
+        <button class="m3-btn m3-btn--text" id="sortReset">Reset</button>
+      </div>
+      <div class="sort-algos" role="group" aria-label="Sorting algorithm selector">
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="bubble" aria-pressed="true">Bubble Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="selection" aria-pressed="false">Selection Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="insertion" aria-pressed="false">Insertion Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="quick" aria-pressed="false">Quick Sort</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="m3-btn m3-btn--outlined" id="sortPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="sortPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="sortNext">Next</button>
+        <span class="counter" id="sortCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="sortSpeed" min="180" max="2000" step="40" value="780" />
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <div class="sort-stage" id="sortStage" aria-live="polite"></div>
+        <div class="legend">
+          <span><i style="background:#33353A;border:1px solid #8E9099"></i>Unsorted</span>
+          <span><i style="background:#F5C26B"></i>Comparing</span>
+          <span><i style="background:#FFB4AB"></i>Swapping / Overwriting</span>
+          <span><i style="background:#C3C7FF"></i>Pivot / Current Min / Key</span>
+          <span><i style="background:#6FF7E4"></i>Sorted</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">What's happening</span>
+        <div class="m3-banner" id="sortMsg">Build an array and press <b>Play</b> to start.</div>
+        <div class="stat-row">
+          <div class="stat"><span>Comparisons</span><strong id="sortCmp">0</strong></div>
+          <div class="stat"><span>Swaps / Writes</span><strong id="sortSwaps">0</strong></div>
+          <div class="stat"><span>Array size</span><strong id="sortSize">0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Sorting concepts &amp; complexity</span>
+      <div class="rules">
+        <div class="rule">
+          <b>Bubble Sort</b>
+          Repeatedly steps through the array, compares adjacent elements, and swaps them if they are out of order. Each pass bubbles the largest unsorted value to the end.<br><br>
+          <strong>Time:</strong> Best <em>O(n)</em> · Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> Yes
+        </div>
+        <div class="rule">
+          <b>Selection Sort</b>
+          Divides the array into a sorted left side and an unsorted right side. On each pass it scans the unsorted portion for the minimum element and swaps it into position.<br><br>
+          <strong>Time:</strong> Best/Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> No
+        </div>
+        <div class="rule">
+          <b>Insertion Sort</b>
+          Builds the sorted array one item at a time by taking the next <em>key</em> element and shifting larger sorted elements one slot right until the key fits into place.<br><br>
+          <strong>Time:</strong> Best <em>O(n)</em> · Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> Yes
+        </div>
+        <div class="rule">
+          <b>Quick Sort · Lomuto Partition</b>
+          Picks the last element as the <em>pivot</em>, partitions smaller-or-equal values to the left and larger values to the right, places the pivot in its final slot, and recurses on both subarrays.<br><br>
+          <strong>Time:</strong> Best/Avg <em>O(n log n)</em> · Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(log n)</em> · <strong>Stable:</strong> No
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   SHARED
+   ========================================================= */
+const NS = 'http://www.w3.org/2000/svg';
+
+/* --- tabs --- */
+document.querySelectorAll('.m3-tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.m3-tab').forEach(function(x){
+      x.classList.remove('active');
+      x.setAttribute('aria-selected','false');
+    });
+    document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    t.setAttribute('aria-selected','true');
+    document.getElementById('panel-' + t.dataset.tab).classList.add('active');
+  });
+});
+document.querySelector('.m3-tab').classList.add('active');
+
+/* --- slider fills --- */
+document.querySelectorAll('input[type=range]').forEach(function(r){
+  function upd(){
+    const p = ((r.value - r.min) / (r.max - r.min)) * 100;
+    r.style.setProperty('--p', p + '%');
+  }
+  r.addEventListener('input', upd);
+  upd();
+});
+
+function parseNums(str){
+  return (str || '').split(/[,\s;]+/)
+    .map(function(s){ return s.trim(); })
+    .filter(function(s){ return s !== '' && !isNaN(Number(s)); })
+    .map(Number)
+    .slice(0, 26);
+}
+
+/* =========================================================
+   GENERIC TREE ENGINE (BST + AVL)
+   ========================================================= */
+function createTreeEngine(opts){
+  const svg = opts.svg, edgesG = opts.edgesG, nodesG = opts.nodesG;
+  const S = {
+    nodes: new Map(),
+    edges: new Map(),
+    vb: Object.assign({}, opts.viewBox),
+    vbT: Object.assign({}, opts.viewBox),
+    running: false,
+    radius: opts.radius || 21
+  };
+
+  function tick(){
+    let moving = false;
+    S.nodes.forEach(function(r){
+      const dx = r.tx - r.cx, dy = r.ty - r.cy;
+      if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4){
+        r.cx += dx * 0.22; r.cy += dy * 0.22; moving = true;
+      } else { r.cx = r.tx; r.cy = r.ty; }
+      r.el.setAttribute('transform','translate(' + r.cx.toFixed(2) + ' ' + r.cy.toFixed(2) + ')');
+    });
+    S.edges.forEach(function(e){
+      const a = S.nodes.get(e.a), b = S.nodes.get(e.b);
+      if (!a || !b) return;
+      e.el.setAttribute('x1', a.cx.toFixed(2));
+      e.el.setAttribute('y1', a.cy.toFixed(2));
+      e.el.setAttribute('x2', b.cx.toFixed(2));
+      e.el.setAttribute('y2', b.cy.toFixed(2));
+    });
+    let vm = false;
+    ['x','y','w','h'].forEach(function(k){
+      const d = S.vbT[k] - S.vb[k];
+      if (Math.abs(d) > 0.4){ S.vb[k] += d * 0.2; vm = true; }
+      else S.vb[k] = S.vbT[k];
+    });
+    svg.setAttribute('viewBox',
+      S.vb.x.toFixed(1) + ' ' + S.vb.y.toFixed(1) + ' ' + S.vb.w.toFixed(1) + ' ' + S.vb.h.toFixed(1));
+    if (moving || vm) requestAnimationFrame(tick);
+    else S.running = false;
+  }
+  function kick(){ if (!S.running){ S.running = true; requestAnimationFrame(tick); } }
+
+  function layout(root){
+    const items = [];
+    (function walk(n, d, p){
+      if (!n) return;
+      walk(n.left, d + 1, n.id);
+      items.push({ n: n, d: d, p: p });
+      walk(n.right, d + 1, n.id);
+    })(root, 0, null);
+
+    const count = items.length;
+    const maxD = items.reduce(function(m, i){ return Math.max(m, i.d); }, 0);
+    const gapX = 74, gapY = 88;
+    const w = Math.max(640, (count - 1) * gapX + 150);
+    const h = Math.max(280, (maxD + 1) * gapY + 80);
+    const startX = (w - Math.max(0, count - 1) * gapX) / 2;
+    const pos = new Map();
+    items.forEach(function(it, i){
+      pos.set(it.n.id, {
+        x: startX + i * gapX,
+        y: 62 + it.d * gapY,
+        n: it.n,
+        parentId: it.p
+      });
+    });
+    return { pos: pos, w: w, h: h };
+  }
+
+  function render(root, o){
+    o = o || {};
+    const hi = o.highlight || new Set();
+    const visited = o.visited || new Set();
+
+    let pos = new Map(), w = 640, h = 280;
+    if (root){ const L = layout(root); pos = L.pos; w = L.w; h = L.h; }
+    S.vbT = { x: 0, y: 0, w: w, h: h };
+
+    /* nodes */
+    const alive = new Set();
+    pos.forEach(function(p, id){
+      alive.add(id);
+      let r = S.nodes.get(id);
+
+      if (!r){
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class','bst-node');
+
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', S.radius);
+
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('class','node-label');
+        t.setAttribute('dy','0.35em');
+
+        g.appendChild(c); g.appendChild(t);
+
+        let b = null;
+        if (o.badge){
+          b = document.createElementNS(NS, 'text');
+          b.setAttribute('class','node-badge');
+          b.setAttribute('x','27');
+          b.setAttribute('y','-14');
+          g.appendChild(b);
+        }
+
+        g.style.opacity = 0;
+        nodesG.appendChild(g);
+        requestAnimationFrame(function(){ g.style.opacity = 1; });
+
+        const par = (p.parentId != null) ? S.nodes.get(p.parentId) : null;
+        r = {
+          el: g, circle: c, text: t, badge: b,
+          cx: par ? par.cx : p.x,
+          cy: par ? par.cy : p.y,
+          tx: p.x, ty: p.y
+        };
+        S.nodes.set(id, r);
+      }
+
+      r.tx = p.x; r.ty = p.y;
+      r.text.textContent = p.n.key;
+      r.el.classList.toggle('hi', hi.has(id));
+      r.el.classList.toggle('visited', visited.has(id));
+
+      if (o.paint) o.paint(r, p.n, hi.has(id), visited.has(id));
+
+      if (r.badge){
+        const bv = o.badge(p.n);
+        r.badge.textContent = (bv == null) ? '' : bv;
+      }
+    });
+
+    S.nodes.forEach(function(r, id){
+      if (!alive.has(id)){
+        r.el.style.opacity = 0;
+        setTimeout(function(){ r.el.remove(); }, 400);
+        S.nodes.delete(id);
+      }
+    });
+
+    /* edges */
+    const eAlive = new Set();
+    pos.forEach(function(p, id){
+      if (p.parentId == null) return;
+      eAlive.add(id);
+      const ex = S.edges.get(id);
+      if (ex){ ex.a = p.parentId; ex.b = id; }
+      else {
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('class','bst-edge');
+        edgesG.appendChild(line);
+        S.edges.set(id, { el: line, a: p.parentId, b: id });
+      }
+    });
+    S.edges.forEach(function(e, id){
+      if (!eAlive.has(id)){ e.el.remove(); S.edges.delete(id); }
+    });
+
+    kick();
+  }
+
+  function clear(){
+    S.nodes.clear(); S.edges.clear();
+    nodesG.innerHTML = ''; edgesG.innerHTML = '';
+    S.vb = Object.assign({}, opts.viewBox);
+    S.vbT = Object.assign({}, opts.viewBox);
+    svg.setAttribute('viewBox', S.vb.x + ' ' + S.vb.y + ' ' + S.vb.w + ' ' + S.vb.h);
+  }
+
+  return { render: render, clear: clear };
+}
+
+/* =========================================================
+   PANEL 1 — BST + TRAVERSALS
+   ========================================================= */
+const bstEngine = createTreeEngine({
+  svg: document.getElementById('bstSvg'),
+  edgesG: document.getElementById('bstEdges'),
+  nodesG: document.getElementById('bstNodes'),
+  viewBox: { x: 0, y: 0, w: 640, h: 280 },
+  radius: 21
+});
+
+const bstOutEl  = document.getElementById('bstOut');
+const bstMsgEl  = document.getElementById('bstMsg');
+const bstInputEl= document.getElementById('bstInput');
+
+let bstRoot = null, bstIdSeq = 0;
+let bstTimer = null, bstSeq = [], bstPos = 0, bstVisited = new Set();
+
+function bstPaint(rec, n, hi, visited){
+  rec.circle.setAttribute('fill', visited ? '#33367F' : '#2A2D33');
+  rec.circle.setAttribute('stroke', visited ? '#C3C7FF' : '#8E9099');
+  rec.circle.setAttribute('stroke-width', 2);
+}
+
+function bstInsert(v){
+  const n = { id: ++bstIdSeq, key: v, left: null, right: null };
+  if (!bstRoot){ bstRoot = n; return; }
+  let cur = bstRoot;
+  while (true){
+    if (v === cur.key) return;
+    if (v < cur.key){
+      if (!cur.left){ cur.left = n; return; }
+      cur = cur.left;
+    } else {
+      if (!cur.right){ cur.right = n; return; }
+      cur = cur.right;
+    }
+  }
+}
+
+function buildBST(){
+  stopBST();
+  const vals = parseNums(bstInputEl.value);
+  bstRoot = null; bstIdSeq = 0;
+  vals.forEach(bstInsert);
+  bstVisited = new Set();
+  bstEngine.render(bstRoot, { paint: bstPaint });
+  bstOutEl.innerHTML = '<span class="placeholder">—</span>';
+  bstMsgEl.innerHTML = 'Built a BST from <b>' + vals.join(', ') + '</b>. Every node\'s left subtree ' +
+    'holds smaller keys and every right subtree larger keys. Pick a traversal to animate it.';
+}
+
+function inorder(n, out){ if (!n) return; inorder(n.left, out); out.push(n); inorder(n.right, out); }
+function preorder(n, out){ if (!n) return; out.push(n); preorder(n.left, out); preorder(n.right, out); }
+function postorder(n, out){ if (!n) return; postorder(n.left, out); postorder(n.right, out); out.push(n); }
+function levelorder(root, out){
+  const q = [];
+  if (root) q.push(root);
+  while (q.length){
+    const n = q.shift();
+    out.push(n);
+    if (n.left) q.push(n.left);
+    if (n.right) q.push(n.right);
+  }
+}
+
+const TRAV_RULES = {
+  inorder:   'Inorder = <b>Left → Root → Right</b>. On a BST this prints the keys in <b>sorted order</b>.',
+  preorder:  'Preorder = <b>Root → Left → Right</b>. The root comes first, then the whole left subtree, then the whole right subtree.',
+  postorder: 'Postorder = <b>Left → Right → Root</b>. Children are always finished before their parent.',
+  level:     'Level order = <b>BFS</b>. Visit level 0, then level 1, then level 2 … using a <b>queue</b>.'
+};
+
+function stopBST(){
+  if (bstTimer){ clearInterval(bstTimer); bstTimer = null; }
+}
+
+function runTraversal(kind){
+  stopBST();
+  if (!bstRoot){ bstMsgEl.innerHTML = 'Build a tree first.'; return; }
+
+  const seq = [];
+  if (kind === 'inorder') inorder(bstRoot, seq);
+  else if (kind === 'preorder') preorder(bstRoot, seq);
+  else if (kind === 'postorder') postorder(bstRoot, seq);
+  else levelorder(bstRoot, seq);
+
+  bstSeq = seq; bstPos = 0; bstVisited = new Set();
+  bstOutEl.innerHTML = '';
+  bstMsgEl.innerHTML = TRAV_RULES[kind] + ' Watch the amber ring hop from node to node.';
+
+  function step(){
+    if (bstPos >= bstSeq.length){
+      stopBST();
+      bstMsgEl.innerHTML = '✅ Done! Output: <b>' +
+        bstSeq.map(function(n){ return n.key; }).join(', ') + '</b>';
+      return;
+    }
+    const n = bstSeq[bstPos];
+    bstVisited.add(n.id);
+    bstEngine.render(bstRoot, {
+      paint: bstPaint,
+      highlight: new Set([n.id]),
+      visited: bstVisited
+    });
+    const tok = document.createElement('span');
+    tok.className = 'tok';
+    tok.textContent = n.key;
+    bstOutEl.appendChild(tok);
+    bstPos++;
+  }
+
+  step();
+  bstTimer = setInterval(step, 620);
+}
+
+document.getElementById('bstBuild').addEventListener('click', buildBST);
+document.getElementById('bstReset').addEventListener('click', function(){
+  stopBST();
+  bstRoot = null; bstIdSeq = 0; bstVisited = new Set();
+  bstEngine.clear();
+  bstOutEl.innerHTML = '<span class="placeholder">—</span>';
+  bstMsgEl.innerHTML = 'Build a tree, then pick a traversal to animate it node by node.';
+});
+document.querySelectorAll('[data-trav]').forEach(function(b){
+  b.addEventListener('click', function(){ runTraversal(b.dataset.trav); });
+});
+bstInputEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') buildBST(); });
+
+buildBST();
+
+/* =========================================================
+   PANEL 2 — AVL
+   ========================================================= */
+let avlIdSeq = 0;
+
+function avlNode(key){ return { id: ++avlIdSeq, key: key, left: null, right: null, h: 1 }; }
+function avlClone(n){
+  if (!n) return null;
+  const c = { id: n.id, key: n.key, h: n.h, left: null, right: null };
+  c.left = avlClone(n.left);
+  c.right = avlClone(n.right);
+  return c;
+}
+function avlH(n){ return n ? n.h : 0; }
+function avlUpd(n){ n.h = 1 + Math.max(avlH(n.left), avlH(n.right)); }
+function avlBF(n){ return n ? (avlH(n.left) - avlH(n.right)) : 0; }
+function fmtBF(bf){ return (bf > 0 ? '+' : '') + bf; }
+
+function rotRight(y){
+  const x = y.left, T2 = x.right;
+  x.right = y; y.left = T2;
+  avlUpd(y); avlUpd(x);
+  return x;
+}
+function rotLeft(x){
+  const y = x.right, T2 = y.left;
+  y.left = x; x.right = T2;
+  avlUpd(x); avlUpd(y);
+  return y;
+}
+
+function avlInsertOne(ref, key, steps){
+  if (!ref.root){
+    ref.root = avlNode(key);
+    steps.push({
+      tree: avlClone(ref.root), hi: [ref.root.id],
+      msg: 'The tree is empty → <b>' + key + '</b> becomes the root.'
+    });
+    return;
+  }
+
+  const path = [];
+  let cur = ref.root;
+  while (cur){
+    if (key === cur.key){
+      steps.push({
+        tree: avlClone(ref.root), hi: [cur.id],
+        msg: '<b>' + key + '</b> is already in the tree — skipped (no duplicates).'
+      });
+      return;
+    }
+    path.push(cur);
+    cur = (key < cur.key) ? cur.left : cur.right;
+  }
+
+  const parent = path[path.length - 1];
+  const node = avlNode(key);
+  if (key < parent.key) parent.left = node;
+  else parent.right = node;
+
+  steps.push({
+    tree: avlClone(ref.root), hi: [node.id],
+    msg: 'Insert <b>' + key + '</b> as the <b>' + (key < parent.key ? 'left' : 'right') +
+         '</b> child of <b>' + parent.key + '</b> — ordinary BST insertion, the new node is a leaf.'
+  });
+
+  for (let i = path.length - 1; i >= 0; i--){
+    const anc = path[i];
+    avlUpd(anc);
+    const bf = avlBF(anc);
+
+    if (Math.abs(bf) <= 1){
+      steps.push({
+        tree: avlClone(ref.root), hi: [anc.id],
+        msg: 'Node <b>' + anc.key + '</b>: height ' + anc.h + ', balance factor ' + fmtBF(bf) +
+             ' → inside −1…+1, keep walking up.'
+      });
+      continue;
+    }
+
+    steps.push({
+      tree: avlClone(ref.root), hi: [anc.id],
+      msg: '⚠ Node <b>' + anc.key + '</b> has balance factor ' + fmtBF(bf) +
+           ' — the AVL rule is broken here, a rotation is required.'
+    });
+
+    const zKey = anc.key;
+    let newSub, desc;
+
+    if (bf > 1){
+      const lKey = anc.left.key;
+      if (avlBF(anc.left) >= 0){
+        newSub = rotRight(anc);
+        desc = '<b>LL (Left-Left)</b> case: the new node went into the <em>left</em> subtree of the ' +
+               '<em>left</em> child <b>' + lKey + '</b>. One <b>right rotation</b> at <b>' + zKey + '</b> fixes it.';
+      } else {
+        const gKey = anc.left.right.key;
+        anc.left = rotLeft(anc.left);
+        newSub = rotRight(anc);
+        desc = '<b>LR (Left-Right)</b> case: the new node sits in the <em>right</em> subtree of the ' +
+               '<em>left</em> child <b>' + lKey + '</b>. First <b>left rotate</b> at ' + lKey + ' (promoting ' +
+               gKey + '), then <b>right rotate</b> at ' + zKey + '.';
+      }
+    } else {
+      const rKey = anc.right.key;
+      if (avlBF(anc.right) <= 0){
+        newSub = rotLeft(anc);
+        desc = '<b>RR (Right-Right)</b> case: the new node went into the <em>right</em> subtree of the ' +
+               '<em>right</em> child <b>' + rKey + '</b>. One <b>left rotation</b> at <b>' + zKey + '</b> fixes it.';
+      } else {
+        const gKey = anc.right.left.key;
+        anc.right = rotRight(anc.right);
+        newSub = rotLeft(anc);
+        desc = '<b>RL (Right-Left)</b> case: the new node sits in the <em>left</em> subtree of the ' +
+               '<em>right</em> child <b>' + rKey + '</b>. First <b>right rotate</b> at ' + rKey + ' (promoting ' +
+               gKey + '), then <b>left rotate</b> at ' + zKey + '.';
+      }
+    }
+
+    const pi = i - 1;
+    if (pi < 0) ref.root = newSub;
+    else {
+      const par = path[pi];
+      if (par.left === anc) par.left = newSub;
+      else par.right = newSub;
+    }
+
+    steps.push({
+      tree: avlClone(ref.root), hi: [newSub.id],
+      msg: desc + ' The subtree is balanced again — and because the rotation restores the original ' +
+           'height, no ancestor above needs touching. Insertion finished.'
+    });
+    return;
+  }
+
+  steps.push({
+    tree: avlClone(ref.root), hi: [],
+    msg: 'Insertion of <b>' + key + '</b> complete — every balance factor is still within −1…+1.'
+  });
+}
+
+function avlStepsFor(values){
+  avlIdSeq = 0;
+  const ref = { root: null };
+  const steps = [];
+  steps.push({
+    tree: null, hi: [],
+    msg: 'Ready! We will insert <b>' + values.join(', ') + '</b>. Each insertion is a normal BST ' +
+         'insertion followed by a walk back up the path: update heights, check the balance factor, ' +
+         'and rotate at the first node where |BF| &gt; 1.'
+  });
+  values.forEach(function(v){ avlInsertOne(ref, v, steps); });
+  steps.push({
+    tree: avlClone(ref.root), hi: [],
+    msg: '✅ Finished. Every node\'s balance factor is −1, 0 or +1, so this is a valid AVL tree — ' +
+         'a BST whose height is guaranteed to stay O(log n).'
+  });
+  return steps;
+}
+
+const avlEngine = createTreeEngine({
+  svg: document.getElementById('avlSvg'),
+  edgesG: document.getElementById('avlEdges'),
+  nodesG: document.getElementById('avlNodes'),
+  viewBox: { x: 0, y: 0, w: 640, h: 300 },
+  radius: 21
+});
+
+function avlPaint(rec, n){
+  const bf = avlBF(n);
+  const bad = Math.abs(bf) > 1;
+  rec.circle.setAttribute('fill', bad ? '#5C1114' : '#103833');
+  rec.circle.setAttribute('stroke', bad ? '#FFB4AB' : '#6FF7E4');
+  rec.circle.setAttribute('stroke-width', bad ? 3 : 2);
+}
+
+const avlInput   = document.getElementById('avlInput');
+const avlLog     = document.getElementById('avlLog');
+const avlCounter = document.getElementById('avlCounter');
+const avlPlayBtn = document.getElementById('avlPlay');
+const avlSpeed   = document.getElementById('avlSpeed');
+
+let avlSteps = [], avlIndex = 0, avlTimer = null;
+
+function showAVLStep(i){
+  if (!avlSteps.length) return;
+  avlIndex = Math.max(0, Math.min(i, avlSteps.length - 1));
+  const s = avlSteps[avlIndex];
+
+  avlEngine.render(s.tree, {
+    paint: avlPaint,
+    highlight: new Set(s.hi || []),
+    badge: function(n){ return fmtBF(avlBF(n)); }
+  });
+
+  avlCounter.textContent = (avlIndex + 1) + ' / ' + avlSteps.length;
+
+  Array.prototype.forEach.call(avlLog.children, function(li, k){
+    li.classList.toggle('current', k === avlIndex);
+    li.classList.toggle('past', k < avlIndex);
+  });
+  const cur = avlLog.children[avlIndex];
+  if (cur) avlLog.scrollTop = cur.offsetTop - avlLog.clientHeight / 2 + cur.offsetHeight / 2;
+}
+
+function buildAVLLog(){
+  avlLog.innerHTML = '';
+  avlSteps.forEach(function(s, i){
+    const li = document.createElement('li');
+    li.className = 'log-item';
+    li.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="txt">' + s.msg + '</span>';
+    li.addEventListener('click', function(){ avlPause(); showAVLStep(i); });
+    avlLog.appendChild(li);
+  });
+}
+
+function avlPause(){
+  if (avlTimer){ clearInterval(avlTimer); avlTimer = null; }
+  avlPlayBtn.textContent = 'Play';
+}
+
+function avlPlay(){
+  if (avlTimer){ avlPause(); return; }
+  if (!avlSteps.length) return;
+  if (avlIndex >= avlSteps.length - 1) showAVLStep(0);
+  avlPlayBtn.textContent = 'Pause';
+  avlTimer = setInterval(function(){
+    if (avlIndex >= avlSteps.length - 1){ avlPause(); return; }
+    showAVLStep(avlIndex + 1);
+  }, Number(avlSpeed.value));
+}
+
+function buildAVL(){
+  avlPause();
+  avlEngine.clear();
+
+  const values = parseNums(avlInput.value);
+  if (!values.length){
+    avlLog.innerHTML = '<li class="log-item current">Please enter some numbers first.</li>';
+    return;
+  }
+  avlSteps = avlStepsFor(values);
+  buildAVLLog();
+  showAVLStep(0);
+}
+
+document.getElementById('avlBuild').addEventListener('click', buildAVL);
+document.getElementById('avlReset').addEventListener('click', function(){
+  avlPause();
+  avlSteps = []; avlIndex = 0;
+  avlEngine.clear();
+  avlLog.innerHTML = '';
+  avlCounter.textContent = '0 / 0';
+});
+document.getElementById('avlPrev').addEventListener('click', function(){ avlPause(); showAVLStep(avlIndex - 1); });
+document.getElementById('avlNext').addEventListener('click', function(){ avlPause(); showAVLStep(avlIndex + 1); });
+avlPlayBtn.addEventListener('click', avlPlay);
+avlSpeed.addEventListener('input', function(){ if (avlTimer){ avlPause(); avlPlay(); } });
+avlInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') buildAVL(); });
+
+buildAVL();
+
+/* =========================================================
+   PANEL 3 — RED BLACK
+   ========================================================= */
+let rbUid = 0;
+
+function rbNode(key){
+  return { id: ++rbUid, key: key, color: 'red', left: null, right: null, parent: null };
+}
+function cloneRB(n){
+  if (!n) return null;
+  const c = { id: n.id, key: n.key, color: n.color, left: null, right: null, parent: null };
+  c.left  = cloneRB(n.left);  if (c.left)  c.left.parent  = c;
+  c.right = cloneRB(n.right); if (c.right) c.right.parent = c;
+  return c;
+}
+function rbFind(n, key){
+  while (n) { if (key === n.key) return n; n = key < n.key ? n.left : n.right; }
+  return null;
+}
+
+function rbRotateLeft(S, x){
+  const y = x.right;
+  x.right = y.left;
+  if (y.left) y.left.parent = x;
+  y.parent = x.parent;
+  if (!x.parent) S.root = y;
+  else if (x === x.parent.left) x.parent.left = y;
+  else x.parent.right = y;
+  y.left = x;
+  x.parent = y;
+}
+
+function rbRotateRight(S, x){
+  const y = x.left;
+  x.left = y.right;
+  if (y.right) y.right.parent = x;
+  y.parent = x.parent;
+  if (!x.parent) S.root = y;
+  else if (x === x.parent.right) x.parent.right = y;
+  else x.parent.left = y;
+  y.right = x;
+  x.parent = y;
+}
+
+function rbFixup(S, z, steps){
+  while (z.parent && z.parent.color === 'red'){
+    let p = z.parent, g = p.parent;
+    if (!g) break;
+    const pLeft = (p === g.left);
+    const u = pLeft ? g.right : g.left;
+
+    if (u && u.color === 'red'){
+      p.color = 'black'; u.color = 'black'; g.color = 'red';
+      steps.push({
+        tree: cloneRB(S.root), hi: [p.id, u.id, g.id],
+        msg: 'Uncle <b>' + u.key + '</b> is <b>red</b> → just <b>recolour</b>: parent <b>' + p.key +
+             '</b> and uncle <b>' + u.key + '</b> turn black, grandparent <b>' + g.key +
+             '</b> turns red. Continue checking from <b>' + g.key + '</b>.'
+      });
+      z = g;
+    } else {
+      if (pLeft ? (z === p.right) : (z === p.left)){
+        if (pLeft){
+          rbRotateLeft(S, p);
+          steps.push({
+            tree: cloneRB(S.root), hi: [z.id, p.id],
+            msg: 'Uncle is <b>black</b> and <b>' + z.key + '</b> is a <em>right</em> child of ' + p.key +
+                 ' — a "zig-zag". <b>Rotate left</b> at ' + p.key + ' to make the path straight.'
+          });
+        } else {
+          rbRotateRight(S, p);
+          steps.push({
+            tree: cloneRB(S.root), hi: [z.id, p.id],
+            msg: 'Uncle is <b>black</b> and <b>' + z.key + '</b> is a <em>left</em> child of ' + p.key +
+                 ' — a "zig-zag". <b>Rotate right</b> at ' + p.key + ' to make the path straight.'
+          });
+        }
+        z = p; p = z.parent; g = p.parent;
+      }
+      p.color = 'black'; g.color = 'red';
+      if (pLeft){
+        rbRotateRight(S, g);
+        steps.push({
+          tree: cloneRB(S.root), hi: [p.id, g.id],
+          msg: 'Straight path → recolour <b>' + p.key + '</b> black and <b>' + g.key +
+               '</b> red, then <b>rotate right</b> at ' + g.key + '. This subtree is now valid.'
+        });
+      } else {
+        rbRotateLeft(S, g);
+        steps.push({
+          tree: cloneRB(S.root), hi: [p.id, g.id],
+          msg: 'Straight path → recolour <b>' + p.key + '</b> black and <b>' + g.key +
+               '</b> red, then <b>rotate left</b> at ' + g.key + '. This subtree is now valid.'
+        });
+      }
+      break;
+    }
+  }
+
+  if (S.root && S.root.color !== 'black'){
+    S.root.color = 'black';
+    steps.push({
+      tree: cloneRB(S.root), hi: [S.root.id],
+      msg: 'The root must always be black → recolour <b>' + S.root.key + '</b>.'
+    });
+  }
+}
+
+function rbInsert(S, key, steps){
+  if (rbFind(S.root, key)){
+    steps.push({
+      tree: cloneRB(S.root), hi: [],
+      msg: '<b>' + key + '</b> is already in the tree — duplicates are skipped.'
+    });
+    return;
+  }
+  const z = rbNode(key);
+
+  if (!S.root){
+    z.color = 'black'; S.root = z;
+    steps.push({
+      tree: cloneRB(S.root), hi: [z.id],
+      msg: 'The tree is empty → <b>' + key + '</b> becomes the root, and the root is always <b>black</b>.'
+    });
+    return;
+  }
+
+  let cur = S.root, p = null;
+  while (cur){ p = cur; cur = (key < cur.key) ? cur.left : cur.right; }
+  z.parent = p;
+  if (key < p.key) p.left = z; else p.right = z;
+
+  steps.push({
+    tree: cloneRB(S.root), hi: [z.id],
+    msg: 'Insert <b>' + key + '</b> as a <b>red</b> ' + (key < p.key ? 'left' : 'right') +
+         ' child of <b>' + p.key + '</b>. New nodes are always red — inserting red never breaks black-height.'
+  });
+
+  rbFixup(S, z, steps);
+}
+
+function buildRBSteps(values){
+  rbUid = 0;
+  const S = { root: null };
+  const steps = [];
+  steps.push({
+    tree: null, hi: [],
+    msg: 'Ready! We will insert: <b>' + values.join(', ') + '</b>. Every new node starts red, then we ' +
+         'repair any red-red violation with recolouring and rotations.'
+  });
+  values.forEach(function(v){ rbInsert(S, v, steps); });
+  steps.push({
+    tree: cloneRB(S.root), hi: [],
+    msg: '✅ Finished. Every root→leaf path has the same number of black nodes, no red node has a red ' +
+         'child, the root is black — a valid red–black tree with height O(log n).'
+  });
+  return steps;
+}
+
+const rbtSvg    = document.getElementById('rbtSvg');
+const gRbtEdges = document.getElementById('rbtEdges');
+const gRbtNodes = document.getElementById('rbtNodes');
+
+const rbtAnim = {
+  nodes: new Map(), edges: new Map(),
+  vb:  { x: 0, y: 0, w: 660, h: 320 },
+  vbT: { x: 0, y: 0, w: 660, h: 320 },
+  running: false
+};
+
+function layoutTree(root){
+  const items = [];
+  (function walk(n, d){
+    if (!n) return;
+    walk(n.left, d + 1);
+    items.push({ n: n, d: d });
+    walk(n.right, d + 1);
+  })(root, 0);
+
+  const count = items.length;
+  const maxDepth = items.reduce(function(m, i){ return Math.max(m, i.d); }, 0);
+  const w = Math.max(660, count * 74 + 140);
+  const h = Math.max(320, (maxDepth + 1) * 88 + 92);
+  const startX = (w - Math.max(0, count - 1) * 74) / 2;
+
+  const pos = new Map();
+  items.forEach(function(it, i){
+    pos.set(it.n.id, {
+      x: startX + i * 74,
+      y: 72 + it.d * 88,
+      key: it.n.key,
+      color: it.n.color,
+      parentId: it.n.parent ? it.n.parent.id : null
+    });
+  });
+  return { pos: pos, w: w, h: h };
+}
+
+function tick(){
+  let moving = false;
+
+  rbtAnim.nodes.forEach(function(rec){
+    const dx = rec.tx - rec.cx, dy = rec.ty - rec.cy;
+    if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4){
+      rec.cx += dx * 0.22; rec.cy += dy * 0.22; moving = true;
+    } else { rec.cx = rec.tx; rec.cy = rec.ty; }
+    rec.el.setAttribute('transform','translate(' + rec.cx.toFixed(2) + ' ' + rec.cy.toFixed(2) + ')');
+  });
+
+  rbtAnim.edges.forEach(function(e){
+    const a = rbtAnim.nodes.get(e.a), b = rbtAnim.nodes.get(e.b);
+    if (!a || !b) return;
+    e.el.setAttribute('x1', a.cx.toFixed(2));
+    e.el.setAttribute('y1', a.cy.toFixed(2));
+    e.el.setAttribute('x2', b.cx.toFixed(2));
+    e.el.setAttribute('y2', b.cy.toFixed(2));
+  });
+
+  const v = rbtAnim.vb, t = rbtAnim.vbT;
+  let vMoving = false;
+  ['x','y','w','h'].forEach(function(k){
+    const d = t[k] - v[k];
+    if (Math.abs(d) > 0.4){ v[k] += d * 0.2; vMoving = true; }
+    else v[k] = t[k];
+  });
+  rbtSvg.setAttribute('viewBox',
+    v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
+
+  if (moving || vMoving) requestAnimationFrame(tick);
+  else rbtAnim.running = false;
+}
+
+function startAnim(){
+  if (!rbtAnim.running){ rbtAnim.running = true; requestAnimationFrame(tick); }
+}
+
+function renderRBT(snapshot, highlight){
+  const L = layoutTree(snapshot);
+  const pos = L.pos;
+  rbtAnim.vbT = { x: 0, y: 0, w: L.w, h: L.h };
+  const hi = new Set(highlight || []);
+
+  const alive = new Set();
+  pos.forEach(function(p, id){
+    alive.add(id);
+    let rec = rbtAnim.nodes.get(id);
+
+    if (!rec){
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class','rbt-node');
+
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', 21);
+
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class','node-label');
+      t.setAttribute('dy','0.35em');
+
+      g.appendChild(c); g.appendChild(t);
+      g.style.opacity = 0;
+      gRbtNodes.appendChild(g);
+      requestAnimationFrame(function(){ g.style.opacity = 1; });
+
+      const par = (p.parentId != null) ? rbtAnim.nodes.get(p.parentId) : null;
+      rec = {
+        el: g, circle: c, text: t,
+        cx: par ? par.cx : p.x,
+        cy: par ? par.cy : p.y,
+        tx: p.x, ty: p.y
+      };
+      rbtAnim.nodes.set(id, rec);
+    }
+
+    rec.tx = p.x; rec.ty = p.y;
+    rec.text.textContent = p.key;
+    rec.circle.setAttribute('fill', p.color === 'red' ? 'url(#redGrad)' : 'url(#blackGrad)');
+    rec.circle.setAttribute('stroke', p.color === 'red' ? '#FFB4AB' : '#8E9099');
+    rec.circle.setAttribute('stroke-width', 2);
+    rec.el.classList.toggle('hi', hi.has(id));
+  });
+
+  rbtAnim.nodes.forEach(function(rec, id){
+    if (!alive.has(id)){
+      rec.el.style.opacity = 0;
+      setTimeout(function(){ rec.el.remove(); }, 400);
+      rbtAnim.nodes.delete(id);
+    }
+  });
+
+  const edgeAlive = new Set();
+  pos.forEach(function(p, id){
+    if (p.parentId == null) return;
+    edgeAlive.add(id);
+    const existing = rbtAnim.edges.get(id);
+    if (existing){ existing.a = p.parentId; existing.b = id; }
+    else {
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('class','rbt-edge');
+      gRbtEdges.appendChild(line);
+      rbtAnim.edges.set(id, { el: line, a: p.parentId, b: id });
+    }
+  });
+  rbtAnim.edges.forEach(function(e, id){
+    if (!edgeAlive.has(id)){ e.el.remove(); rbtAnim.edges.delete(id); }
+  });
+
+  startAnim();
+}
+
+const rbtInput   = document.getElementById('rbtInput');
+const rbtLog     = document.getElementById('rbtLog');
+const rbtCounter = document.getElementById('rbtCounter');
+const rbtPlayBtn = document.getElementById('rbtPlay');
+const rbtSpeed   = document.getElementById('rbtSpeed');
+
+let rbSteps = [], rbIndex = 0, rbTimer = null;
+
+function showRBStep(i){
+  if (!rbSteps.length) return;
+  rbIndex = Math.max(0, Math.min(i, rbSteps.length - 1));
+  const s = rbSteps[rbIndex];
+  renderRBT(s.tree, s.hi);
+  rbtCounter.textContent = (rbIndex + 1) + ' / ' + rbSteps.length;
+
+  Array.prototype.forEach.call(rbtLog.children, function(li, k){
+    li.classList.toggle('current', k === rbIndex);
+    li.classList.toggle('past', k < rbIndex);
+  });
+  const cur = rbtLog.children[rbIndex];
+  if (cur) rbtLog.scrollTop = cur.offsetTop - rbtLog.clientHeight / 2 + cur.offsetHeight / 2;
+}
+
+function buildRBLog(){
+  rbtLog.innerHTML = '';
+  rbSteps.forEach(function(s, i){
+    const li = document.createElement('li');
+    li.className = 'log-item';
+    li.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="txt">' + s.msg + '</span>';
+    li.addEventListener('click', function(){ rbPause(); showRBStep(i); });
+    rbtLog.appendChild(li);
+  });
+}
+
+function rbPause(){
+  if (rbTimer){ clearInterval(rbTimer); rbTimer = null; }
+  rbtPlayBtn.textContent = 'Play';
+}
+
+function rbPlay(){
+  if (rbTimer){ rbPause(); return; }
+  if (!rbSteps.length) return;
+  if (rbIndex >= rbSteps.length - 1) showRBStep(0);
+  rbtPlayBtn.textContent = 'Pause';
+  rbTimer = setInterval(function(){
+    if (rbIndex >= rbSteps.length - 1){ rbPause(); return; }
+    showRBStep(rbIndex + 1);
+  }, Number(rbtSpeed.value));
+}
+
+function clearRBT(){
+  rbtAnim.nodes.clear();
+  rbtAnim.edges.clear();
+  gRbtNodes.innerHTML = '';
+  gRbtEdges.innerHTML = '';
+}
+
+function buildRBT(){
+  rbPause();
+  clearRBT();
+
+  const values = parseNums(rbtInput.value);
+  if (!values.length){
+    rbtLog.innerHTML = '<li class="log-item current">Please enter some numbers first.</li>';
+    return;
+  }
+
+  rbSteps = buildRBSteps(values);
+  buildRBLog();
+  showRBStep(0);
+}
+
+document.getElementById('rbtBuild').addEventListener('click', buildRBT);
+document.getElementById('rbtReset').addEventListener('click', function(){
+  rbPause(); rbSteps = []; rbIndex = 0;
+  clearRBT();
+  rbtAnim.vbT = { x: 0, y: 0, w: 660, h: 320 };
+  startAnim();
+  rbtLog.innerHTML = '';
+  rbtCounter.textContent = '0 / 0';
+});
+document.getElementById('rbtPrev').addEventListener('click', function(){ rbPause(); showRBStep(rbIndex - 1); });
+document.getElementById('rbtNext').addEventListener('click', function(){ rbPause(); showRBStep(rbIndex + 1); });
+rbtPlayBtn.addEventListener('click', rbPlay);
+rbtSpeed.addEventListener('input', function(){ if (rbTimer){ rbPause(); rbPlay(); } });
+rbtInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') buildRBT(); });
+
+buildRBT();
+
+/* =========================================================
+   PANEL 4 — PRIM
+   ========================================================= */
+const P_NODES = {
+  A: { x: 110, y: 80  },
+  B: { x: 320, y: 60  },
+  C: { x: 545, y: 100 },
+  D: { x: 180, y: 255 },
+  E: { x: 380, y: 255 },
+  F: { x: 585, y: 245 },
+  G: { x: 340, y: 405 }
+};
+
+const P_EDGES = [
+  ['A','B',7],  ['A','D',5],  ['B','C',8],  ['B','D',9],
+  ['B','E',7],  ['C','E',5],  ['C','F',6],  ['D','E',15],
+  ['D','G',6],  ['E','F',8],  ['E','G',9],  ['F','G',11]
+];
+
+const gPrimEdges = document.getElementById('pEdges');
+const gPrimNodes = document.getElementById('pNodes');
+const primMsgEl  = document.getElementById('primMsg');
+const primCounter= document.getElementById('primCounter');
+const primPlayBtn= document.getElementById('primPlay');
+const primSpeed  = document.getElementById('primSpeed');
+const mstListEl  = document.getElementById('mstList');
+const primEdgeCountEl = document.getElementById('primEdgeCount');
+const primCostEl = document.getElementById('primCost');
+
+const pEdgeEls = [];
+const pNodeEls = {};
+
+let primStart = 'A';
+let primSteps = [], primIndex = 0, primTimer = null;
+
+function buildPrimGraph(){
+  gPrimEdges.innerHTML = '';
+  gPrimNodes.innerHTML = '';
+  pEdgeEls.length = 0;
+
+  P_EDGES.forEach(function(e){
+    const u = e[0], v = e[1], w = e[2];
+    const a = P_NODES[u], b = P_NODES[v];
+
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('class','pg-edge');
+    gPrimEdges.appendChild(line);
+
+    const lbl = document.createElementNS(NS, 'text');
+    lbl.setAttribute('x', (a.x + b.x) / 2);
+    lbl.setAttribute('y', (a.y + b.y) / 2);
+    lbl.setAttribute('class','pg-weight');
+    lbl.setAttribute('dy','0.35em');
+    lbl.textContent = w;
+    gPrimEdges.appendChild(lbl);
+
+    pEdgeEls.push({ line: line, lbl: lbl, u: u, v: v, w: w });
+  });
+
+  Object.keys(P_NODES).forEach(function(k){
+    const p = P_NODES[k];
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class','pg-node');
+    g.setAttribute('transform','translate(' + p.x + ' ' + p.y + ')');
+    g.style.cursor = 'pointer';
+
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', 24);
+
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('dy','0.35em');
+    t.textContent = k;
+
+    g.appendChild(c); g.appendChild(t);
+    g.addEventListener('click', function(){ primStart = k; startPrim(); });
+    gPrimNodes.appendChild(g);
+    pNodeEls[k] = g;
+  });
+}
+
+function buildPrimSteps(start){
+  const V = Object.keys(P_NODES);
+  const inTree = new Set([start]);
+  const mst = [];
+  let cost = 0;
+  const steps = [];
+
+  steps.push({
+    inTree: new Set(inTree), mst: [], chosen: null, added: null, cost: 0,
+    msg: 'Start at vertex <b>' + start + '</b>. The growing tree contains only ' + start +
+         '; every other vertex is outside.'
+  });
+
+  while (inTree.size < V.length){
+    const crossing = [];
+    P_EDGES.forEach(function(e){
+      const a = inTree.has(e[0]), b = inTree.has(e[1]);
+      if (a !== b) crossing.push(e);
+    });
+    if (!crossing.length) break;
+    crossing.sort(function(x, y){ return x[2] - y[2]; });
+
+    const u = crossing[0][0], v = crossing[0][1], w = crossing[0][2];
+    const added = inTree.has(u) ? v : u;
+    const list = crossing.map(function(e){
+      return e[0] + '–' + e[1] + ' <b>' + e[2] + '</b>';
+    }).join(' · ');
+
+    inTree.add(added);
+    mst.push([u, v, w]);
+    cost += w;
+
+    steps.push({
+      inTree: new Set(inTree),
+      mst: mst.map(function(e){ return e.slice(); }),
+      chosen: [u, v, w],
+      added: added,
+      cost: cost,
+      msg: 'Crossing edges: ' + list + '.<br>Cheapest is <b>' + u + '–' + v + '</b> with weight <b>' +
+           w + '</b> → add it and absorb vertex <b>' + added + '</b> into the tree. Running total: <b>' +
+           cost + '</b>.'
+    });
+  }
+
+  steps.push({
+    inTree: new Set(inTree),
+    mst: mst.map(function(e){ return e.slice(); }),
+    chosen: null, added: null, cost: cost,
+    msg: '🎉 Finished! The minimum spanning tree has <b>' + mst.length + '</b> edges and total weight <b>' +
+         cost + '</b>.'
+  });
+
+  return steps;
+}
+
+function renderPrimStep(){
+  if (!primSteps.length) return;
+  const s = primSteps[primIndex];
+
+  pEdgeEls.forEach(function(e){
+    let inMst = false, chosen = false;
+    s.mst.forEach(function(m){
+      if ((m[0] === e.u && m[1] === e.v) || (m[0] === e.v && m[1] === e.u)) inMst = true;
+    });
+    if (s.chosen &&
+        ((s.chosen[0] === e.u && s.chosen[1] === e.v) ||
+         (s.chosen[0] === e.v && s.chosen[1] === e.u))) chosen = true;
+
+    e.line.setAttribute('class','pg-edge' + (inMst ? ' mst' : '') + (chosen ? ' chosen' : ''));
+    e.lbl.setAttribute('class','pg-weight' + (inMst ? ' mst' : '') + (chosen ? ' chosen' : ''));
+  });
+
+  Object.keys(pNodeEls).forEach(function(k){
+    const g = pNodeEls[k];
+    const inTree = s.inTree.has(k);
+    const isNew = s.added === k;
+    g.setAttribute('class','pg-node' + (inTree ? ' in-tree' : '') + (isNew ? ' new' : ''));
+  });
+
+  primMsgEl.innerHTML = s.msg;
+  primCounter.textContent = (primIndex + 1) + ' / ' + primSteps.length;
+  primEdgeCountEl.textContent = s.mst.length;
+  primCostEl.textContent = s.cost;
+
+  mstListEl.innerHTML = s.mst.map(function(e){
+    return '<li>' + e[0] + ' — ' + e[1] + ' : ' + e[2] + '</li>';
+  }).join('');
+}
+
+function primPause(){
+  if (primTimer){ clearInterval(primTimer); primTimer = null; }
+  primPlayBtn.textContent = 'Play';
+}
+
+function primPlay(){
+  if (primTimer){ primPause(); return; }
+  if (primIndex >= primSteps.length - 1){ primIndex = 0; renderPrimStep(); }
+  primPlayBtn.textContent = 'Pause';
+  primTimer = setInterval(function(){
+    if (primIndex >= primSteps.length - 1){ primPause(); return; }
+    primIndex++;
+    renderPrimStep();
+  }, Number(primSpeed.value));
+}
+
+function startPrim(){
+  primPause();
+  primSteps = buildPrimSteps(primStart);
+  primIndex = 0;
+  renderPrimStep();
+}
+
+document.getElementById('primPrev').addEventListener('click', function(){
+  primPause(); primIndex = Math.max(0, primIndex - 1); renderPrimStep();
+});
+document.getElementById('primNext').addEventListener('click', function(){
+  primPause(); primIndex = Math.min(primSteps.length - 1, primIndex + 1); renderPrimStep();
+});
+document.getElementById('primReset').addEventListener('click', function(){ primPause(); startPrim(); });
+primPlayBtn.addEventListener('click', primPlay);
+primSpeed.addEventListener('input', function(){ if (primTimer){ primPause(); primPlay(); } });
+
+buildPrimGraph();
+startPrim();
+
+
+/* =========================================================
+   SHARED GRAPH RENDERER FOR KRUSKAL + DIJKSTRA + COMPARE
+   ========================================================= */
+function drawAlgorithmGraph(edgeGroupId,nodeGroupId,edgeState,nodeState){
+  const eg=document.getElementById(edgeGroupId),ng=document.getElementById(nodeGroupId);
+  if(!eg||!ng)return; eg.innerHTML='';ng.innerHTML='';
+  P_EDGES.forEach(e=>{
+    const [u,v,w]=e,a=P_NODES[u],b=P_NODES[v],key=[u,v].sort().join('');
+    const state=edgeState(key,e)||'';
+    const line=document.createElementNS(NS,'line');
+    line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);
+    line.setAttribute('class','pg-edge'+(state?' '+state:''));
+    eg.appendChild(line);
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    const label=document.createElementNS(NS,'text');
+    label.setAttribute('x',mx);label.setAttribute('y',my-9);label.setAttribute('class','pg-weight'+(state?' '+state:''));
+    label.textContent=w;eg.appendChild(label);
+  });
+  Object.keys(P_NODES).forEach(k=>{
+    const pt=P_NODES[k],g=document.createElementNS(NS,'g');
+    const state=nodeState(k)||'';
+    g.setAttribute('class','pg-node'+(state?' '+state:''));
+    g.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    const c=document.createElementNS(NS,'circle');c.setAttribute('r',24);
+    const t=document.createElementNS(NS,'text');t.setAttribute('dy','.35em');t.textContent=k;
+    g.append(c,t);ng.appendChild(g);
+  });
+}
+
+/* =========================================================
+   KRUSKAL — animated weighted graph + Union-Find
+   ========================================================= */
+const graphEdges=P_EDGES.map(e=>e.slice()).sort((a,b)=>a[2]-b[2]);
+let krSteps=[],krIndex=0,krTimer=null;
+function makeKruskalSteps(){
+  const parent={},rank={};Object.keys(P_NODES).forEach(v=>{parent[v]=v;rank[v]=0;});
+  function find(x){if(parent[x]!==x)parent[x]=find(parent[x]);return parent[x];}
+  function union(a,b){a=find(a);b=find(b);if(a===b)return false;if(rank[a]<rank[b])[a,b]=[b,a];parent[b]=a;if(rank[a]===rank[b])rank[a]++;return true;}
+  const selected=[],steps=[{selected:[],exam:null,cost:0,msg:'Edges are sorted by weight. Examine the lightest edge first.'}];let cost=0;
+  graphEdges.forEach(e=>{
+    const ok=union(e[0],e[1]);if(ok){selected.push(e);cost+=e[2];}
+    steps.push({selected:selected.map(x=>x.slice()),exam:e,cost,
+      msg:ok?`Accept <b>${e[0]}–${e[1]}</b> (weight ${e[2]}). They belong to different components, so this edge does not create a cycle.`:`Reject <b>${e[0]}–${e[1]}</b> (weight ${e[2]}). The vertices are already connected; adding this edge would create a cycle.`});
+  });
+  steps.push({selected:selected.map(x=>x.slice()),exam:null,cost,msg:`Finished! The minimum spanning tree has <b>${selected.length}</b> edges and total weight <b>${cost}</b>.`});
+  return steps;
+}
+function renderKruskal(){
+  const s=krSteps[krIndex],chosen=new Set(s.selected.map(e=>[e[0],e[1]].sort().join('')));
+  const exam=s.exam?[s.exam[0],s.exam[1]].sort().join(''):null;
+  drawAlgorithmGraph('krGraphEdges','krGraphNodes',(key)=>chosen.has(key)?'mst':key===exam?'chosen':'',(v)=>{
+    if(s.selected.some(e=>e.includes(v)))return 'in-tree';
+    return '';
+  });
+  document.getElementById('krEdges').innerHTML=graphEdges.map(e=>{
+    const key=[e[0],e[1]].sort().join(''),active=key===exam,accepted=chosen.has(key);
+    return `<span class="chip" style="border:1px solid ${active?'var(--md-attention)':accepted?'var(--md-tertiary)':'var(--md-outline-variant)'};padding:7px 10px;border-radius:20px">${e[0]}–${e[1]} · ${e[2]} ${accepted?'✓':active?'←':''}</span>`;
+  }).join('');
+  document.getElementById('krMST').innerHTML=s.selected.map(e=>`<li>${e[0]} — ${e[1]} : ${e[2]}</li>`).join('');
+  document.getElementById('krMsg').innerHTML=s.msg;
+  document.getElementById('krCount').textContent=s.selected.length;
+  document.getElementById('krCost').textContent=s.cost;
+  document.getElementById('krCounter').textContent=(krIndex+1)+' / '+krSteps.length;
+}
+function krPause(){if(krTimer){clearInterval(krTimer);krTimer=null;}document.getElementById('krPlay').textContent='Play';}
+function krStart(){krPause();krSteps=makeKruskalSteps();krIndex=0;renderKruskal();}
+function krPlay(){if(krTimer){krPause();return;}if(krIndex>=krSteps.length-1)krIndex=0;renderKruskal();document.getElementById('krPlay').textContent='Pause';krTimer=setInterval(()=>{if(krIndex>=krSteps.length-1){krPause();return;}krIndex++;renderKruskal();},+document.getElementById('krSpeed').value);}
+document.getElementById('krPrev').onclick=()=>{krPause();krIndex=Math.max(0,krIndex-1);renderKruskal();};
+document.getElementById('krNext').onclick=()=>{krPause();krIndex=Math.min(krSteps.length-1,krIndex+1);renderKruskal();};
+document.getElementById('krReset').onclick=krStart;document.getElementById('krPlay').onclick=krPlay;
+document.getElementById('krSpeed').oninput=()=>{if(krTimer){krPause();krPlay();}};krStart();
+
+/* =========================================================
+   DIJKSTRA — animated weighted graph + shortest path tree
+   ========================================================= */
+let djSteps=[],djIndex=0,djTimer=null;
+function makeDijkstraSteps(source){
+  const verts=Object.keys(P_NODES),dist={},prev={},done=new Set(),steps=[];
+  verts.forEach(v=>{dist[v]=Infinity;prev[v]=null;});dist[source]=0;
+  function snap(msg,active){steps.push({dist:{...dist},prev:{...prev},done:new Set(done),active,msg});}
+  snap(`Initialise: source <b>${source}</b> has distance 0. All other vertices begin at infinity.`,source);
+  while(done.size<verts.length){
+    let u=null;verts.forEach(v=>{if(!done.has(v)&&(u===null||dist[v]<dist[u]))u=v;});
+    if(u===null||dist[u]===Infinity)break;
+    done.add(u);const updates=[];
+    P_EDGES.forEach(e=>{let v=null;if(e[0]===u)v=e[1];else if(e[1]===u)v=e[0];
+      if(v&&!done.has(v)&&dist[u]+e[2]<dist[v]){const old=dist[v];dist[v]=dist[u]+e[2];prev[v]=u;updates.push(`${v}: ${old===Infinity?'∞':old} → ${dist[v]}`);}
+    });
+    snap(`Visit <b>${u}</b> (distance ${dist[u]}). ${updates.length?'Relaxed neighbours: '+updates.join(', ')+'.':'No neighbouring distance improved.'}`,u);
+  }
+  snap('All reachable vertices have been processed. The highlighted edges form the shortest-path tree.',null);
+  return steps;
+}
+function renderDijkstra(){
+  const s=djSteps[djIndex],verts=Object.keys(P_NODES),pathKeys=new Set();
+  Object.keys(s.prev).forEach(v=>{if(s.prev[v])pathKeys.add([v,s.prev[v]].sort().join(''));});
+  const active=s.active;
+  drawAlgorithmGraph('djGraphEdges','djGraphNodes',(key)=>pathKeys.has(key)?'mst':'',(v)=>v===active?'new':s.done.has(v)?'in-tree':'');
+  document.getElementById('djTable').innerHTML=verts.map(v=>`<div class="rule" style="display:grid;grid-template-columns:42px 1fr 1fr;gap:10px;border:1px solid ${active===v?'var(--md-attention)':'var(--md-outline-variant)'}"><b>${v}</b><span>Distance: <strong>${s.dist[v]===Infinity?'∞':s.dist[v]}</strong></span><span>Previous: ${s.prev[v]||'—'}</span><span>Status: ${s.done.has(v)?'Visited':'Unvisited'}</span></div>`).join('');
+  document.getElementById('djMsg').innerHTML=s.msg;
+  document.getElementById('djCounter').textContent=(djIndex+1)+' / '+djSteps.length;
+}
+function djPause(){if(djTimer){clearInterval(djTimer);djTimer=null;}document.getElementById('djPlay').textContent='Play';}
+function djStart(){
+  djPause();const src=(document.getElementById('djSource').value||'A').trim().toUpperCase();
+  if(!P_NODES[src]){document.getElementById('djMsg').textContent='Please enter a vertex from A to G.';return;}
+  djSteps=makeDijkstraSteps(src);djIndex=0;renderDijkstra();
+}
+function djPlay(){if(djTimer){djPause();return;}if(!djSteps.length)djStart();if(djIndex>=djSteps.length-1)djIndex=0;renderDijkstra();document.getElementById('djPlay').textContent='Pause';djTimer=setInterval(()=>{if(djIndex>=djSteps.length-1){djPause();return;}djIndex++;renderDijkstra();},+document.getElementById('djSpeed').value);}
+document.getElementById('djBuild').onclick=djStart;document.getElementById('djReset').onclick=djStart;
+document.getElementById('djPrev').onclick=()=>{djPause();djIndex=Math.max(0,djIndex-1);renderDijkstra();};
+document.getElementById('djNext').onclick=()=>{djPause();djIndex=Math.min(djSteps.length-1,djIndex+1);renderDijkstra();};
+document.getElementById('djPlay').onclick=djPlay;
+document.getElementById('djSpeed').oninput=()=>{if(djTimer){djPause();djPlay();}};djStart();
+
+/* =========================================================
+   COMPARE — Prim MST vs Kruskal MST vs Dijkstra SPT
+   ========================================================= */
+let cmpPrimSteps = [], cmpKrSteps = [], cmpDjSteps = [];
+let cmpIndex = 0, cmpMaxSteps = 0, cmpTimer = null;
+
+function edgeWeightMap(){
+  const map = {};
+  P_EDGES.forEach(function(e){
+    map[[e[0], e[1]].sort().join('')] = e[2];
+  });
+  return map;
+}
+const CMP_WEIGHT = edgeWeightMap();
+
+function djTreeStats(prev){
+  const keys = new Set();
+  let cost = 0;
+  Object.keys(prev).forEach(function(v){
+    if (prev[v]){
+      const k = [v, prev[v]].sort().join('');
+      if (!keys.has(k)){
+        keys.add(k);
+        cost += CMP_WEIGHT[k] || 0;
+      }
+    }
+  });
+  return { keys: keys, count: keys.size, cost: cost };
+}
+
+function renderCompare(){
+  if (!cmpMaxSteps) return;
+
+  const pIdx = Math.min(cmpIndex, cmpPrimSteps.length - 1);
+  const kIdx = Math.min(cmpIndex, cmpKrSteps.length - 1);
+  const dIdx = Math.min(cmpIndex, cmpDjSteps.length - 1);
+
+  const ps = cmpPrimSteps[pIdx];
+  const ks = cmpKrSteps[kIdx];
+  const ds = cmpDjSteps[dIdx];
+
+  // Prim render
+  const pMstKeys = new Set(ps.mst.map(function(e){ return [e[0], e[1]].sort().join(''); }));
+  const pChosenKey = ps.chosen ? [ps.chosen[0], ps.chosen[1]].sort().join('') : null;
+  drawAlgorithmGraph('cmpPrimEdges', 'cmpPrimNodes',
+    function(key){
+      if (key === pChosenKey) return 'chosen';
+      if (pMstKeys.has(key)) return 'mst';
+      return '';
+    },
+    function(v){
+      if (v === ps.added) return 'new';
+      if (ps.inTree.has(v)) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpPrimStep').textContent = (pIdx + 1) + ' / ' + cmpPrimSteps.length;
+  document.getElementById('cmpPrimCount').textContent = ps.mst.length;
+  document.getElementById('cmpPrimCost').textContent = ps.cost;
+  document.getElementById('cmpPrimMsg').innerHTML = ps.msg;
+
+  // Kruskal render
+  const kChosenKeys = new Set(ks.selected.map(function(e){ return [e[0], e[1]].sort().join(''); }));
+  const kExamKey = ks.exam ? [ks.exam[0], ks.exam[1]].sort().join('') : null;
+  drawAlgorithmGraph('cmpKrEdges', 'cmpKrNodes',
+    function(key){
+      if (kChosenKeys.has(key)) return 'mst';
+      if (key === kExamKey) return 'chosen';
+      return '';
+    },
+    function(v){
+      if (ks.selected.some(function(e){ return e[0] === v || e[1] === v; })) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpKrStep').textContent = (kIdx + 1) + ' / ' + cmpKrSteps.length;
+  document.getElementById('cmpKrCount').textContent = ks.selected.length;
+  document.getElementById('cmpKrCost').textContent = ks.cost;
+  document.getElementById('cmpKrMsg').innerHTML = ks.msg;
+
+  // Dijkstra render
+  const dStats = djTreeStats(ds.prev);
+  drawAlgorithmGraph('cmpDjEdges', 'cmpDjNodes',
+    function(key){ return dStats.keys.has(key) ? 'mst' : ''; },
+    function(v){
+      if (v === ds.active) return 'new';
+      if (ds.done.has(v)) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpDjStep').textContent = (dIdx + 1) + ' / ' + cmpDjSteps.length;
+  document.getElementById('cmpDjCount').textContent = dStats.count;
+  document.getElementById('cmpDjCost').textContent = dStats.cost;
+  document.getElementById('cmpDjMsg').innerHTML = ds.msg;
+
+  // Global synchronized counter
+  document.getElementById('cmpCounter').textContent = (cmpIndex + 1) + ' / ' + cmpMaxSteps;
+}
+
+function updateCompareSummary(){
+  const pFinal = cmpPrimSteps[cmpPrimSteps.length - 1];
+  const kFinal = cmpKrSteps[cmpKrSteps.length - 1];
+  const dFinal = cmpDjSteps[cmpDjSteps.length - 1];
+  const dStats = djTreeStats(dFinal.prev);
+
+  document.getElementById('cmpSumPrimEdges').textContent = pFinal.mst.length;
+  document.getElementById('cmpSumPrimCost').textContent = pFinal.cost;
+  document.getElementById('cmpSumKrEdges').textContent = kFinal.selected.length;
+  document.getElementById('cmpSumKrCost').textContent = kFinal.cost;
+  document.getElementById('cmpSumDjEdges').textContent = dStats.count;
+  document.getElementById('cmpSumDjCost').textContent = dStats.cost;
+}
+
+function cmpPause(){
+  if (cmpTimer){ clearInterval(cmpTimer); cmpTimer = null; }
+  document.getElementById('cmpPlay').textContent = 'Play';
+}
+
+function cmpStart(){
+  cmpPause();
+  const src = document.getElementById('cmpSource').value || 'A';
+  cmpPrimSteps = buildPrimSteps(src);
+  cmpKrSteps = makeKruskalSteps();
+  cmpDjSteps = makeDijkstraSteps(src);
+  cmpMaxSteps = Math.max(cmpPrimSteps.length, cmpKrSteps.length, cmpDjSteps.length);
+  cmpIndex = 0;
+  updateCompareSummary();
+  renderCompare();
+}
+
+function cmpPlay(){
+  if (cmpTimer){ cmpPause(); return; }
+  if (!cmpMaxSteps) cmpStart();
+  if (cmpIndex >= cmpMaxSteps - 1){ cmpIndex = 0; renderCompare(); }
+  document.getElementById('cmpPlay').textContent = 'Pause';
+  cmpTimer = setInterval(function(){
+    if (cmpIndex >= cmpMaxSteps - 1){ cmpPause(); return; }
+    cmpIndex++;
+    renderCompare();
+  }, Number(document.getElementById('cmpSpeed').value));
+}
+
+document.getElementById('cmpSource').addEventListener('change', cmpStart);
+document.getElementById('cmpReset').addEventListener('click', cmpStart);
+document.getElementById('cmpPrev').addEventListener('click', function(){
+  cmpPause(); cmpIndex = Math.max(0, cmpIndex - 1); renderCompare();
+});
+document.getElementById('cmpNext').addEventListener('click', function(){
+  cmpPause(); cmpIndex = Math.min(cmpMaxSteps - 1, cmpIndex + 1); renderCompare();
+});
+document.getElementById('cmpPlay').addEventListener('click', cmpPlay);
+document.getElementById('cmpSpeed').addEventListener('input', function(){
+  if (cmpTimer){ cmpPause(); cmpPlay(); }
+});
+cmpStart();
+
+/* =========================================================
+   HASH TABLE — designed bucket grid + insertion trace
+   ========================================================= */
+function hashBase(k,n,method){
+  if(method==='mod10')return ((k%10)+10)%10%n;
+  if(method==='modn')return ((k%n)+n)%n;
+  if(method==='mid'){const sq=String(Math.abs(k*k)),width=Math.max(1,String(n-1).length),start=Math.max(0,Math.floor((sq.length-width)/2));return Number(sq.slice(start,start+width)||0)%n;}
+  const str=String(Math.abs(k)),chunk=Math.max(1,String(n-1).length);let sum=0;for(let i=0;i<str.length;i+=chunk)sum+=Number(str.slice(i,i+chunk));return sum%n;
+}
+function buildHash(){
+  const n=Math.max(2,Math.min(25,parseInt(document.getElementById('hashSize').value,10)||10));document.getElementById('hashSize').value=n;
+  const keys=(document.getElementById('hashKeys').value||'').split(/[,\s;]+/).filter(Boolean).map(Number).filter(Number.isFinite);
+  const method=document.getElementById('hashFunction').value,mode=document.getElementById('hashMode').value;
+  const table=Array.from({length:n},()=>mode==='chain'?[]:null),logs=[];
+  keys.forEach(k=>{
+    const h=hashBase(k,n,method);
+    if(mode==='chain'){table[h].push(k);logs.push({k,text:table[h].length>1?`Collision at index ${h}; ${k} appended to the chain.`:`${k} → h(${k}) = ${h}; stored in an empty bucket.`});return;}
+    let placed=false,idx=h;
+    for(let i=0;i<n;i++){
+      if(mode==='linear')idx=(h+i)%n;
+      else if(mode==='quadratic')idx=(h+i*i)%n;
+      else {const step=1+(Math.abs(k)%(n-1));idx=(h+i*step)%n;}
+      if(table[idx]===null){table[idx]=k;logs.push({k,text:`h(${k}) = ${h}; probe ${i+1} checks index ${idx} → inserted.`});placed=true;break;}
+    }
+    if(!placed)logs.push({k,text:`h(${k}) = ${h}; probe sequence exhausted — table slot not found.`});
+  });
+  document.getElementById('hashTable').innerHTML=`<div class="hash-grid">${table.map((v,i)=>{
+    const vals=mode==='chain'?v:(v===null?[]:[v]);
+    return `<div class="hash-cell"><div class="hash-cell-head"><span>INDEX</span><strong>${String(i).padStart(2,'0')}</strong></div><div class="hash-cell-body">${vals.length?vals.map((x,j)=>`${j?'<span class="hash-arrow">→</span>':''}<span class="hash-key">${x}</span>`).join(''):'<span class="hash-empty">EMPTY</span>'}</div></div>`;
+  }).join('')}</div>`;
+  document.getElementById('hashMsg').innerHTML=`<b>Insertion trace</b><div class="hash-trace">${logs.map((x,i)=>`<div class="hash-trace-item"><b>${i+1}. Key ${x.k}</b><br>${x.text}</div>`).join('')}</div><p style="margin:14px 0 0;color:var(--md-on-surface-variant)">Load factor: <b>${(keys.length/n).toFixed(2)}</b> · Expected average lookup: O(1) with a good hash function and controlled load factor.</p>`;
+}
+document.getElementById('hashBuild').onclick=buildHash;
+document.getElementById('hashReset').onclick=()=>{document.getElementById('hashKeys').value='';document.getElementById('hashTable').innerHTML='';document.getElementById('hashMsg').textContent='Enter keys and build a table.';};
+buildHash();
+
+/* =========================================================
+   SORTING VISUALISER — Bubble, Selection, Insertion, Quick
+   ========================================================= */
+const sortInputEl  = document.getElementById('sortInput');
+const sortStageEl  = document.getElementById('sortStage');
+const sortMsgEl    = document.getElementById('sortMsg');
+const sortCmpEl    = document.getElementById('sortCmp');
+const sortSwapsEl  = document.getElementById('sortSwaps');
+const sortSizeEl   = document.getElementById('sortSize');
+const sortCounterEl= document.getElementById('sortCounter');
+const sortPlayBtn  = document.getElementById('sortPlay');
+const sortSpeedEl  = document.getElementById('sortSpeed');
+
+let sortAlgo = 'bubble';
+let sortSteps = [];
+let sortIndex = 0;
+let sortTimer = null;
+
+function makeSortSnap(arr, opts){
+  opts = opts || {};
+  return {
+    arr: arr.slice(),
+    compare: new Set(opts.compare || []),
+    swap: new Set(opts.swap || []),
+    pivot: new Set(opts.pivot || []),
+    sorted: new Set(opts.sorted || []),
+    comparisons: opts.comparisons || 0,
+    swaps: opts.swaps || 0,
+    msg: opts.msg || ''
+  };
+}
+
+function generateBubbleSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Bubble Sort</b> on <b>' + a.join(', ') + '</b>. Adjacent pairs will be compared and swapped when out of order.' }));
+  for (let i = 0; i < n - 1; i++){
+    let swapped = false;
+    for (let j = 0; j < n - 1 - i; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        compare: [j, j + 1], sorted, comparisons, swaps,
+        msg: 'Compare index <b>' + j + '</b> (<b>' + a[j] + '</b>) with index <b>' + (j + 1) + '</b> (<b>' + a[j + 1] + '</b>).'
+      }));
+      if (a[j] > a[j + 1]){
+        const tmp = a[j]; a[j] = a[j + 1]; a[j + 1] = tmp;
+        swaps++; swapped = true;
+        steps.push(makeSortSnap(a, {
+          swap: [j, j + 1], sorted, comparisons, swaps,
+          msg: 'Swap <b>' + a[j + 1] + '</b> and <b>' + a[j] + '</b> so the larger value moves right.'
+        }));
+      }
+    }
+    sorted.add(n - 1 - i);
+    steps.push(makeSortSnap(a, {
+      sorted, comparisons, swaps,
+      msg: 'Pass ' + (i + 1) + ' complete — value <b>' + a[n - 1 - i] + '</b> is now locked at index <b>' + (n - 1 - i) + '</b>.'
+    }));
+    if (!swapped){
+      for (let k = 0; k < n - 1 - i; k++) sorted.add(k);
+      steps.push(makeSortSnap(a, {
+        sorted, comparisons, swaps,
+        msg: 'No swaps occurred in this pass — array is already sorted early!'
+      }));
+      return steps;
+    }
+  }
+  sorted.add(0);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Bubble Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateSelectionSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Selection Sort</b> on <b>' + a.join(', ') + '</b>. Each pass finds the minimum in the unsorted tail.' }));
+  for (let i = 0; i < n - 1; i++){
+    let minIdx = i;
+    steps.push(makeSortSnap(a, {
+      pivot: [minIdx], sorted, comparisons, swaps,
+      msg: 'Pass ' + (i + 1) + ': assume index <b>' + minIdx + '</b> (<b>' + a[minIdx] + '</b>) is the current minimum.'
+    }));
+    for (let j = i + 1; j < n; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [minIdx], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare candidate index <b>' + j + '</b> (<b>' + a[j] + '</b>) with current minimum <b>' + a[minIdx] + '</b>.'
+      }));
+      if (a[j] < a[minIdx]){
+        minIdx = j;
+        steps.push(makeSortSnap(a, {
+          pivot: [minIdx], sorted, comparisons, swaps,
+          msg: 'New minimum found at index <b>' + minIdx + '</b> (<b>' + a[minIdx] + '</b>).'
+        }));
+      }
+    }
+    if (minIdx !== i){
+      const tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;
+      swaps++;
+      steps.push(makeSortSnap(a, {
+        swap: [i, minIdx], sorted, comparisons, swaps,
+        msg: 'Swap minimum <b>' + a[i] + '</b> into index <b>' + i + '</b> (swapped with <b>' + a[minIdx] + '</b>).'
+      }));
+    }
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      sorted, comparisons, swaps,
+      msg: 'Index <b>' + i + '</b> (<b>' + a[i] + '</b>) is now in its final sorted position.'
+    }));
+  }
+  sorted.add(n - 1);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Selection Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateInsertionSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set([0]), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Insertion Sort</b> on <b>' + a.join(', ') + '</b>. Index 0 begins as a sorted subarray of length 1.' }));
+  for (let i = 1; i < n; i++){
+    const key = a[i];
+    let j = i - 1;
+    steps.push(makeSortSnap(a, {
+      pivot: [i], sorted, comparisons, swaps,
+      msg: 'Pick <b>key = ' + key + '</b> at index <b>' + i + '</b> to insert into the sorted left section.'
+    }));
+    while (j >= 0){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [j + 1], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare key <b>' + key + '</b> with index <b>' + j + '</b> (<b>' + a[j] + '</b>).'
+      }));
+      if (a[j] > key){
+        a[j + 1] = a[j];
+        swaps++;
+        steps.push(makeSortSnap(a, {
+          swap: [j, j + 1], sorted, comparisons, swaps,
+          msg: 'Shift <b>' + a[j] + '</b> right from index <b>' + j + '</b> to index <b>' + (j + 1) + '</b>.'
+        }));
+        j--;
+      } else {
+        break;
+      }
+    }
+    a[j + 1] = key;
+    swaps++;
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      pivot: [j + 1], sorted, comparisons, swaps,
+      msg: 'Place key <b>' + key + '</b> at index <b>' + (j + 1) + '</b>. Indices 0–' + i + ' are now sorted.'
+    }));
+  }
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Insertion Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateQuickSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Quick Sort</b> (Lomuto partition) on <b>' + a.join(', ') + '</b>.' }));
+
+  function partition(low, high){
+    const pivotVal = a[high];
+    let i = low;
+    steps.push(makeSortSnap(a, {
+      pivot: [high], sorted, comparisons, swaps,
+      msg: 'Partitioning indices <b>' + low + '–' + high + '</b> with pivot <b>' + pivotVal + '</b> (at index ' + high + ').'
+    }));
+    for (let j = low; j < high; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [high], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare index <b>' + j + '</b> (<b>' + a[j] + '</b>) with pivot <b>' + pivotVal + '</b>.'
+      }));
+      if (a[j] <= pivotVal){
+        if (i !== j){
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+          swaps++;
+          steps.push(makeSortSnap(a, {
+            pivot: [high], swap: [i, j], sorted, comparisons, swaps,
+            msg: '<b>' + a[i] + '</b> ≤ pivot → swap index <b>' + i + '</b> and index <b>' + j + '</b>.'
+          }));
+        }
+        i++;
+      }
+    }
+    if (i !== high){
+      const tmp = a[i]; a[i] = a[high]; a[high] = tmp;
+      swaps++;
+    }
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      pivot: [i], swap: i !== high ? [i, high] : [], sorted, comparisons, swaps,
+      msg: 'Pivot <b>' + pivotVal + '</b> placed in its final sorted slot at index <b>' + i + '</b>.'
+    }));
+    return i;
+  }
+
+  function qs(low, high){
+    if (low < high){
+      const p = partition(low, high);
+      qs(low, p - 1);
+      qs(p + 1, high);
+    } else if (low === high){
+      sorted.add(low);
+    }
+  }
+
+  qs(0, n - 1);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Quick Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function renderSortStep(){
+  if (!sortSteps.length){
+    sortStageEl.innerHTML = '<span style="color:var(--md-on-surface-variant);align-self:center;font-size:13px">Enter numbers and click Build.</span>';
+    sortCounterEl.textContent = '0 / 0';
+    sortCmpEl.textContent = '0';
+    sortSwapsEl.textContent = '0';
+    sortSizeEl.textContent = '0';
+    return;
+  }
+  const s = sortSteps[sortIndex];
+  const maxVal = Math.max(1, ...s.arr.map(function(v){ return Math.abs(v); }));
+  sortStageEl.innerHTML = s.arr.map(function(v, idx){
+    const pct = Math.max(8, Math.round((Math.abs(v) / maxVal) * 86));
+    let cls = 'sort-bar-wrap';
+    if (s.swap.has(idx)) cls += ' swap';
+    else if (s.compare.has(idx)) cls += ' compare';
+    else if (s.pivot.has(idx)) cls += ' pivot';
+    else if (s.sorted.has(idx)) cls += ' sorted';
+    return '<div class="' + cls + '">' +
+      '<span class="sort-bar-val">' + v + '</span>' +
+      '<div class="sort-bar" style="height:' + pct + '%"></div>' +
+      '<span class="sort-bar-idx">' + idx + '</span>' +
+    '</div>';
+  }).join('');
+
+  sortMsgEl.innerHTML = s.msg;
+  sortCmpEl.textContent = s.comparisons;
+  sortSwapsEl.textContent = s.swaps;
+  sortSizeEl.textContent = s.arr.length;
+  sortCounterEl.textContent = (sortIndex + 1) + ' / ' + sortSteps.length;
+}
+
+function sortPause(){
+  if (sortTimer){ clearInterval(sortTimer); sortTimer = null; }
+  sortPlayBtn.textContent = 'Play';
+}
+
+function buildSort(){
+  sortPause();
+  const vals = parseNums(sortInputEl.value).slice(0, 18);
+  if (!vals.length){
+    sortSteps = [];
+    sortIndex = 0;
+    sortMsgEl.textContent = 'Please enter at least one number.';
+    renderSortStep();
+    return;
+  }
+  if (sortAlgo === 'bubble') sortSteps = generateBubbleSteps(vals);
+  else if (sortAlgo === 'selection') sortSteps = generateSelectionSteps(vals);
+  else if (sortAlgo === 'insertion') sortSteps = generateInsertionSteps(vals);
+  else sortSteps = generateQuickSteps(vals);
+  sortIndex = 0;
+  renderSortStep();
+}
+
+function sortPlay(){
+  if (sortTimer){ sortPause(); return; }
+  if (!sortSteps.length) buildSort();
+  if (!sortSteps.length) return;
+  if (sortIndex >= sortSteps.length - 1){ sortIndex = 0; renderSortStep(); }
+  sortPlayBtn.textContent = 'Pause';
+  sortTimer = setInterval(function(){
+    if (sortIndex >= sortSteps.length - 1){ sortPause(); return; }
+    sortIndex++;
+    renderSortStep();
+  }, Number(sortSpeedEl.value));
+}
+
+document.querySelectorAll('.sort-algo-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    sortAlgo = btn.dataset.sort;
+    document.querySelectorAll('.sort-algo-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    buildSort();
+  });
+});
+document.getElementById('sortBuild').addEventListener('click', buildSort);
+document.getElementById('sortRandom').addEventListener('click', function(){
+  const len = 8 + Math.floor(Math.random() * 5);
+  const nums = Array.from({ length: len }, function(){ return 5 + Math.floor(Math.random() * 95); });
+  sortInputEl.value = nums.join(', ');
+  buildSort();
+});
+document.getElementById('sortReset').addEventListener('click', function(){
+  sortPause();
+  sortIndex = 0;
+  renderSortStep();
+});
+document.getElementById('sortPrev').addEventListener('click', function(){
+  sortPause();
+  sortIndex = Math.max(0, sortIndex - 1);
+  renderSortStep();
+});
+document.getElementById('sortNext').addEventListener('click', function(){
+  sortPause();
+  sortIndex = Math.min(sortSteps.length - 1, sortIndex + 1);
+  renderSortStep();
+});
+sortPlayBtn.addEventListener('click', sortPlay);
+sortSpeedEl.addEventListener('input', function(){ if (sortTimer){ sortPause(); sortPlay(); } });
+sortInputEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') buildSort(); });
+buildSort();
+
+</script>
+
+<script>
+(function(){
+  const svg=document.getElementById('heapSvg'); if(!svg) return;
+  let heap=[], mode='min', changed=[], trace=[];
+  const $=id=>document.getElementById(id);
+  const better=(a,b)=>mode==='min'?a<b:a>b;
+  const log=t=>trace.push(t);
+  function swap(i,j){const a=heap[i];heap[i]=heap[j];heap[j]=a;changed=[i,j];log('Swap index '+i+' ('+heap[i]+') with index '+j+' ('+heap[j]+').');}
+  function up(i){
+    while(i>0){const p=Math.floor((i-1)/2);if(!better(heap[i],heap[p]))break;swap(i,p);i=p;}
+  }
+  function down(i){
+    while(true){let best=i,l=2*i+1,r=2*i+2;
+      if(l<heap.length&&better(heap[l],heap[best]))best=l;
+      if(r<heap.length&&better(heap[r],heap[best]))best=r;
+      if(best===i)break;swap(i,best);i=best;
+    }
+  }
+  function render(message){
+    const n=heap.length; svg.innerHTML='';
+    const w=680,h=350, levels=n?Math.floor(Math.log2(n))+1:1;
+    const nodeR=21, levelGap=Math.min(76,(h-48)/Math.max(1,levels-1));
+    for(let i=1;i<n;i++){const p=Math.floor((i-1)/2), depth=Math.floor(Math.log2(i+1));
+      const x= xPos(i,depth), y=35+depth*levelGap, px=xPos(p,Math.floor(Math.log2(p+1))),py=35+Math.floor(Math.log2(p+1))*levelGap;
+      const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',px);line.setAttribute('y1',py);line.setAttribute('x2',x);line.setAttribute('y2',y);line.setAttribute('class','heap-edge');svg.appendChild(line);
+    }
+    heap.forEach((v,i)=>{const d=Math.floor(Math.log2(i+1)),x=xPos(i,d),y=35+d*levelGap;
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',nodeR);c.setAttribute('class','heap-node'+(changed.includes(i)?' changed':''));svg.appendChild(c);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('class','heap-node-text'+(changed.includes(i)?' changed':''));t.textContent=v;svg.appendChild(t);
+    });
+    $('heapArray').innerHTML=heap.length?heap.map((v,i)=>'<span class="heap-array-item '+(i===0?'root':'')+'">'+v+'</span>').join(''):'<span class="placeholder">Heap is empty.</span>';
+    $('heapStatus').textContent=message|| (heap.length?(mode==='min'?'Minimum':'Maximum')+' at root: '+heap[0]:'Heap is empty.');
+    $('heapTrace').innerHTML=trace.length?trace.map(t=>'<li>'+t+'</li>').join(''):'<li>No operation yet.</li>';
+  }
+  function xPos(i,depth){const first=Math.pow(2,depth)-1,slot=i-first,count=Math.pow(2,depth);return 340+(slot-(count-1)/2)*Math.min(78,620/count);}
+  function insert(v){if(!Number.isFinite(v))return;trace=[];changed=[];heap.push(v);log('Append '+v+' at the next available leaf (index '+(heap.length-1)+').');up(heap.length-1);render('Inserted '+v+' and restored the '+mode+'-heap property.');}
+  function removeAt(i){
+    if(i<0||i>=heap.length){render('Value not found.');return;}
+    trace=[];changed=[];const removed=heap[i],last=heap.pop();log('Remove '+removed+' from index '+i+'.');
+    if(i<heap.length){heap[i]=last;changed=[i];log('Move last value '+last+' into index '+i+'.');
+      const p=Math.floor((i-1)/2);
+      if(i>0&&better(heap[i],heap[p]))up(i);else down(i);
+    }
+    render('Deleted '+removed+'. Heap property restored.'); 
+  }
+  function build(){
+    const vals=($('heapInput').value||'').split(/[,\s;]+/).filter(Boolean).map(Number).filter(Number.isFinite).slice(0,31);
+    heap=vals;trace=['Start with the values in level-order array form.'];changed=[];
+    for(let i=Math.floor(heap.length/2)-1;i>=0;i--){log('Sift down from index '+i+'.');down(i);}
+    render('Built '+mode+' heap using bottom-up heapify.');
+  }
+  $('heapBuild').addEventListener('click',build);
+  $('heapReset').addEventListener('click',()=>{heap=[];trace=[];changed=[];render('Heap reset.');});
+  $('heapInsert').addEventListener('click',()=>{const v=Number($('heapValue').value);if($('heapValue').value.trim()==='')return;insert(v);$('heapValue').value='';});
+  $('heapDeleteRoot').addEventListener('click',()=>removeAt(0));
+  $('heapDeleteValue').addEventListener('click',()=>{const v=Number($('heapValue').value);if($('heapValue').value.trim()==='')return;removeAt(heap.indexOf(v));$('heapValue').value='';});
+  document.querySelectorAll('.heap-mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.heap-mode').forEach(x=>x.classList.toggle('active',x===b));if(heap.length)build();else render('Switched to '+mode+' heap.');}));
+  render('Build a heap or insert a value to begin.');
+})();
+</script>
+
+</body>
+</html>
