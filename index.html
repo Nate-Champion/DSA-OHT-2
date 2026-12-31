@@ -165,6 +165,104 @@ body{
 @media(max-width:900px){.split{grid-template-columns:1fr}}
 
 /* ============================================================
+   COMPARE GRID & TABLE
+   ============================================================ */
+.compare-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+  margin-top:16px;
+  align-items:stretch;
+}
+@media(max-width:1040px){.compare-grid{grid-template-columns:1fr}}
+
+.compare-card{
+  display:flex;
+  flex-direction:column;
+  margin-top:0 !important;
+}
+.compare-card .m3-banner{
+  min-height:84px;
+  font-size:12.5px;
+  line-height:19px;
+  padding:12px 14px;
+  margin-top:12px;
+  flex:1 1 auto;
+}
+.compare-card .viz{
+  padding:4px 0 8px;
+}
+.compare-card .stat strong{
+  font-size:18px;
+  line-height:24px;
+}
+.compare-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:var(--r-full);
+  font-family:'Roboto Mono',monospace;
+  font-size:11px;
+  font-weight:500;
+  background:var(--md-secondary-container);
+  color:var(--md-on-secondary-container);
+  margin-left:auto;
+}
+.compare-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.compare-head h3{
+  margin:0;
+  font-size:15px;
+  font-weight:500;
+  color:var(--md-on-surface);
+}
+
+.cmp-table-wrap{
+  overflow-x:auto;
+  border-radius:var(--r-sm);
+  border:1px solid var(--md-outline-variant);
+}
+.cmp-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+  font-size:13px;
+  line-height:20px;
+}
+.cmp-table th, .cmp-table td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--md-outline-variant);
+  vertical-align:top;
+}
+.cmp-table tr:last-child th, .cmp-table tr:last-child td{
+  border-bottom:none;
+}
+.cmp-table thead th{
+  background:var(--md-surface-container-high);
+  color:var(--md-primary);
+  font-weight:500;
+  font-size:12px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.cmp-table tbody th{
+  color:var(--md-on-surface-variant);
+  font-weight:500;
+  background:var(--md-surface-container-low);
+  width:170px;
+}
+.cmp-table td strong{
+  font-family:'Roboto Mono',monospace;
+  color:var(--md-tertiary);
+  font-weight:500;
+}
+
+/* ============================================================
    TEXT FIELD (M3 FILLED)
    ============================================================ */
 .m3-field{
@@ -173,7 +271,7 @@ body{
   flex:1 1 300px;
   min-width:200px;
 }
-.m3-field input{
+.m3-field input, .m3-field select{
   width:100%;
   height:56px;
   padding:24px 16px 8px;
@@ -187,9 +285,10 @@ body{
   outline:none;
   transition:background .15s, border-color .15s;
 }
+.m3-field select{cursor:pointer}
 .m3-field input::placeholder{color:transparent}
-.m3-field input:hover{background:#3B3E44}
-.m3-field input:focus{
+.m3-field input:hover, .m3-field select:hover{background:#3B3E44}
+.m3-field input:focus, .m3-field select:focus{
   border-bottom:2px solid var(--md-primary);
   padding-bottom:7px;
 }
@@ -204,11 +303,13 @@ body{
   transition:top .15s cubic-bezier(.2,0,0,1), transform .15s cubic-bezier(.2,0,0,1), color .15s;
 }
 .m3-field input:focus ~ .field-label,
-.m3-field input:not(:placeholder-shown) ~ .field-label{
+.m3-field input:not(:placeholder-shown) ~ .field-label,
+.m3-field select ~ .field-label{
   top:8px;
   transform:scale(.8);
 }
-.m3-field input:focus ~ .field-label{color:var(--md-primary)}
+.m3-field input:focus ~ .field-label,
+.m3-field select:focus ~ .field-label{color:var(--md-primary)}
 
 /* ============================================================
    BUTTONS
@@ -562,6 +663,20 @@ input[type=range]::-moz-range-thumb{
   stroke-width:4.5;
 }
 .pg-node:hover circle{stroke:var(--md-primary)}
+
+/* Hashing table — clear index/value columns and collision-chain cards */
+.hash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+.hash-cell{background:var(--md-surface-container-low);border:1px solid var(--md-outline-variant);border-radius:14px;overflow:hidden;min-width:0}
+.hash-cell-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--md-surface-container-high);font-size:12px;color:var(--md-on-surface-variant);font-weight:700;letter-spacing:.04em}
+.hash-cell-body{min-height:62px;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.hash-key{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:7px 10px;border-radius:9px;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);font-family:'Roboto Mono',monospace;font-weight:700}
+.hash-arrow{color:var(--md-on-surface-variant);font-size:17px}
+.hash-empty{color:var(--md-on-surface-variant);opacity:.55;font-family:'Roboto Mono',monospace}
+.hash-trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:14px}
+.hash-trace-item{padding:10px 12px;border:1px solid var(--md-outline-variant);border-radius:10px;background:var(--md-surface-container-low);font-size:13px;line-height:1.5}
+.hash-trace-item b{color:var(--md-tertiary)}
+@media(max-width:620px){.hash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -570,7 +685,7 @@ input[type=range]::-moz-range-thumb{
   <!-- ===================== APP BAR ===================== -->
   <header class="appbar">
     <h1>Trees &amp; Algorithms</h1>
-    <p>Binary trees · BST · AVL · Red–Black · Prim</p>
+    <p>Binary trees · BST · AVL · Red–Black · Prim · Kruskal · Dijkstra · Compare · Hashing</p>
   </header>
 
   <!-- ===================== TABS ===================== -->
@@ -578,7 +693,11 @@ input[type=range]::-moz-range-thumb{
     <button class="m3-tab" role="tab" aria-selected="true" data-tab="bst">Trees &amp; Traversals</button>
     <button class="m3-tab" role="tab" aria-selected="false" data-tab="avl">AVL Tree</button>
     <button class="m3-tab" role="tab" aria-selected="false" data-tab="rbt">Red–Black Tree</button>
-    <button class="m3-tab" role="tab" aria-selected="false" data-tab="prim">Prim's Algorithm</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="prim">Prim</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="kruskal">Kruskal</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="dijkstra">Dijkstra</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="compare">Compare</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="hashing">Hashing</button>
   </nav>
 
   <main>
@@ -883,6 +1002,295 @@ input[type=range]::-moz-range-thumb{
         <div class="rule"><b>Step 2</b>Look at every edge with exactly <em>one</em> endpoint inside the tree.</div>
         <div class="rule"><b>Step 3</b>Take the cheapest of those crossing edges and pull its outside vertex in.</div>
         <div class="rule"><b>Step 4</b>Repeat until every vertex is inside — that is the minimum spanning tree. With a binary heap this runs in <strong>O(E log V)</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PANEL 5 — KRUSKAL -->
+  <section class="panel" id="panel-kruskal">
+    <div class="m3-card">
+      <h2 class="card-title">Kruskal's minimum spanning tree</h2>
+      <p class="card-sub">Sort edges by weight, then add an edge only when it connects two different components.</p>
+      <div class="row">
+        <button class="m3-btn m3-btn--outlined" id="krPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="krPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="krNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="krReset">Reset</button>
+        <span class="counter" id="krCounter">0 / 0</span>
+        <label class="speed">Speed <input type="range" id="krSpeed" min="300" max="2200" step="50" value="1100"></label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="m3-card viz">
+        <svg id="krSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+          <g id="krGraphEdges"></g><g id="krGraphNodes"></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#6FF7E4"></i>Accepted MST edge</span>
+          <span><i style="background:#F5C26B"></i>Edge being examined</span>
+          <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Vertex</span>
+        </div>
+      </div>
+      <div class="m3-card">
+        <span class="section-label">Edges sorted by weight</span>
+        <div id="krEdges" class="chip-row"></div>
+        <div class="m3-banner" id="krMsg" style="margin-top:16px">Press Play to begin.</div>
+      </div>
+      <div class="m3-card">
+        <span class="section-label">Minimum spanning tree</span>
+        <ul class="chip-row" id="krMST"></ul>
+        <div class="stat-row">
+          <div class="stat"><span>Selected edges</span><strong id="krCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="krCost">0</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">How Kruskal's algorithm works</span>
+      <div class="rules">
+        <div class="rule"><b>1 · Sort</b>Sort all graph edges in non-decreasing order of weight.</div>
+        <div class="rule"><b>2 · Examine</b>Take the next lightest edge.</div>
+        <div class="rule"><b>3 · Avoid cycles</b>Add it only if its endpoints belong to different components. A Disjoint Set Union (Union-Find) structure efficiently checks this.</div>
+        <div class="rule"><b>4 · Finish</b>Stop after selecting V − 1 edges (for a connected graph). Typical complexity: O(E log E).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 6 — DIJKSTRA -->
+  <section class="panel" id="panel-dijkstra">
+    <div class="m3-card">
+      <h2 class="card-title">Dijkstra's shortest-path algorithm</h2>
+      <p class="card-sub">Find shortest distances from a selected source. This example uses non-negative edge weights.</p>
+      <div class="row">
+        <label class="m3-field"><input id="djSource" type="text" placeholder=" " value="A"><span class="field-label">Source vertex (A–G)</span></label>
+        <button class="m3-btn m3-btn--filled" id="djBuild">Run</button>
+        <button class="m3-btn m3-btn--outlined" id="djPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="djPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="djNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="djReset">Reset</button>
+        <span class="counter" id="djCounter">0 / 0</span>
+      </div>
+      <label class="speed">Speed <input type="range" id="djSpeed" min="300" max="2200" step="50" value="1100"></label>
+    </div>
+    <div class="m3-card viz">
+      <svg id="djSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+        <g id="djGraphEdges"></g><g id="djGraphNodes"></g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#6FF7E4"></i>Shortest-path tree edge</span>
+        <span><i style="background:#F5C26B"></i>Current vertex</span>
+        <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Visited vertex</span>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Shortest-distance table</span>
+      <div id="djTable" class="rules"></div>
+      <div class="m3-banner" id="djMsg" style="margin-top:16px">Press Run to calculate shortest paths.</div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">How Dijkstra works</span>
+      <div class="rules">
+        <div class="rule"><b>1 · Initialise</b>Set the source distance to 0 and every other distance to infinity.</div>
+        <div class="rule"><b>2 · Select</b>Choose the unvisited vertex with the smallest tentative distance.</div>
+        <div class="rule"><b>3 · Relax</b>For each neighbour, check whether distance[u] + weight(u,v) improves its current distance.</div>
+        <div class="rule"><b>4 · Repeat</b>Mark the selected vertex visited and continue until all reachable vertices are processed.</div>
+        <div class="rule"><b>Important</b>Dijkstra's algorithm does not work correctly with negative edge weights. With a binary min-heap, complexity is O((V + E) log V).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 7 — COMPARE ALL 3 SPANNING TREES -->
+  <section class="panel" id="panel-compare">
+    <div class="m3-card">
+      <h2 class="card-title">Compare all 3 spanning trees</h2>
+      <p class="card-sub">Step through Prim's MST, Kruskal's MST, and Dijkstra's Shortest-Path Tree side-by-side on the same weighted graph (vertices A–G).</p>
+      <div class="row">
+        <label class="m3-field" style="flex:0 1 180px;min-width:140px">
+          <select id="cmpSource">
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+          </select>
+          <span class="field-label">Start / Source vertex</span>
+        </label>
+        <button class="m3-btn m3-btn--outlined" id="cmpPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="cmpPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="cmpNext">Next</button>
+        <button class="m3-btn m3-btn--text" id="cmpReset">Reset</button>
+        <span class="counter" id="cmpCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="cmpSpeed" min="300" max="2200" step="50" value="1100" />
+        </label>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <!-- Card 1: Prim's MST -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Prim's MST</h3>
+          <span class="compare-badge" id="cmpPrimStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpPrimSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpPrimEdges"></g>
+            <g id="cmpPrimNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Edges in MST</span><strong id="cmpPrimCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpPrimCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpPrimMsg">Ready.</div>
+      </div>
+
+      <!-- Card 2: Kruskal's MST -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Kruskal's MST</h3>
+          <span class="compare-badge" id="cmpKrStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpKrSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpKrEdges"></g>
+            <g id="cmpKrNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Accepted edges</span><strong id="cmpKrCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpKrCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpKrMsg">Ready.</div>
+      </div>
+
+      <!-- Card 3: Dijkstra's SPT -->
+      <div class="m3-card compare-card">
+        <div class="compare-head">
+          <h3>Dijkstra's SPT</h3>
+          <span class="compare-badge" id="cmpDjStep">1 / 1</span>
+        </div>
+        <div class="viz">
+          <svg id="cmpDjSvg" viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet">
+            <g id="cmpDjEdges"></g>
+            <g id="cmpDjNodes"></g>
+          </svg>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span>Tree edges</span><strong id="cmpDjCount">0</strong></div>
+          <div class="stat"><span>Total weight</span><strong id="cmpDjCost">0</strong></div>
+        </div>
+        <div class="m3-banner" id="cmpDjMsg">Ready.</div>
+      </div>
+    </div>
+
+    <div class="m3-card" style="margin-top:16px">
+      <div class="legend" style="margin-top:0">
+        <span><i style="background:#6FF7E4"></i>Tree edge (MST / SPT)</span>
+        <span><i style="background:#F5C26B"></i>Examined edge / current vertex</span>
+        <span><i style="background:#00463F;border:1px solid #6FF7E4"></i>Vertex in tree / visited</span>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Side-by-side comparison summary</span>
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Prim's MST</th>
+              <th>Kruskal's MST</th>
+              <th>Dijkstra's SPT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Goal</th>
+              <td>Connect all vertices with minimum total edge weight</td>
+              <td>Connect all vertices with minimum total edge weight</td>
+              <td>Find shortest path from source vertex to every other vertex</td>
+            </tr>
+            <tr>
+              <th>Strategy</th>
+              <td>Greedy — grow a single tree by adding the cheapest crossing edge</td>
+              <td>Greedy — sort all edges and add the lightest edge that avoids a cycle</td>
+              <td>Greedy — visit the unvisited vertex with the smallest tentative distance</td>
+            </tr>
+            <tr>
+              <th>Data Structure</th>
+              <td>Priority Queue (Binary Min-Heap)</td>
+              <td>Disjoint Set Union (Union-Find)</td>
+              <td>Priority Queue (Binary Min-Heap)</td>
+            </tr>
+            <tr>
+              <th>Time Complexity</th>
+              <td>O(E log V)</td>
+              <td>O(E log E)</td>
+              <td>O((V + E) log V)</td>
+            </tr>
+            <tr>
+              <th>Negative Weights</th>
+              <td>Allowed</td>
+              <td>Allowed</td>
+              <td>Not allowed</td>
+            </tr>
+            <tr>
+              <th>Edge Count</th>
+              <td><strong id="cmpSumPrimEdges">6</strong></td>
+              <td><strong id="cmpSumKrEdges">6</strong></td>
+              <td><strong id="cmpSumDjEdges">6</strong></td>
+            </tr>
+            <tr>
+              <th>Total Tree Weight</th>
+              <td><strong id="cmpSumPrimCost">0</strong></td>
+              <td><strong id="cmpSumKrCost">0</strong></td>
+              <td><strong id="cmpSumDjCost">0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 8 — HASHING -->
+  <section class="panel" id="panel-hashing">
+    <div class="m3-card">
+      <h2 class="card-title">Hash table laboratory</h2>
+      <p class="card-sub">Enter keys, choose a hash function and compare separate chaining with open addressing.</p>
+      <div class="row">
+        <label class="m3-field"><input id="hashKeys" type="text" placeholder=" " value="23, 43, 13, 27, 37, 33, 53"><span class="field-label">Keys (comma-separated)</span></label>
+        <label class="m3-field"><input id="hashSize" type="number" min="2" max="25" value="10" placeholder=" "><span class="field-label">Table size (n)</span></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <label class="m3-field"><select id="hashFunction"><option value="mod10">K mod 10</option><option value="modn">K mod n</option><option value="mid">Mid-square method</option><option value="fold">Folding method</option></select><span class="field-label">Hash function</span></label>
+        <label class="m3-field"><select id="hashMode"><option value="chain">Separate chaining</option><option value="linear">Linear probing</option><option value="quadratic">Quadratic probing</option><option value="double">Double hashing</option></select><span class="field-label">Collision resolution</span></label>
+        <button class="m3-btn m3-btn--filled" id="hashBuild">Build table</button>
+        <button class="m3-btn m3-btn--text" id="hashReset">Reset</button>
+      </div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Hash table</span>
+      <div id="hashTable" class="rules"></div>
+      <div class="m3-banner" id="hashMsg" style="margin-top:16px">Build a table to see where each key is stored.</div>
+    </div>
+    <div class="m3-card">
+      <span class="section-label">Hashing concepts</span>
+      <div class="rules">
+        <div class="rule"><b>Hash table</b>An array-based structure that maps keys to table indices using a hash function.</div>
+        <div class="rule"><b>K mod 10</b>Use the remainder after dividing K by 10. The index range is 0–9.</div>
+        <div class="rule"><b>K mod n</b>Use the remainder after dividing K by the table size n.</div>
+        <div class="rule"><b>Mid-square</b>Square the key, then extract the middle digit(s) and reduce to a valid table index.</div>
+        <div class="rule"><b>Folding</b>Split the key into equal-sized parts, add the parts, then reduce modulo n.</div>
+        <div class="rule"><b>Separate chaining</b>Each table index stores a collection (commonly a linked list) of all keys hashing to that index.</div>
+        <div class="rule"><b>Open addressing</b>All keys stay inside the table. On collision, probe alternative slots until an empty slot is found.</div>
+        <div class="rule"><b>Linear probing</b>Try h(k), h(k)+1, h(k)+2, … (mod n). Simple, but can cause primary clustering.</div>
+        <div class="rule"><b>Quadratic probing</b>Try h(k)+i² (mod n). It reduces primary clustering, though a probe sequence may not visit every slot.</div>
+        <div class="rule"><b>Double hashing</b>Use a second hash function as the step size: (h₁(k)+i·h₂(k)) mod n.</div>
       </div>
     </div>
   </section>
@@ -2101,6 +2509,315 @@ primSpeed.addEventListener('input', function(){ if (primTimer){ primPause(); pri
 
 buildPrimGraph();
 startPrim();
+
+
+/* =========================================================
+   SHARED GRAPH RENDERER FOR KRUSKAL + DIJKSTRA + COMPARE
+   ========================================================= */
+function drawAlgorithmGraph(edgeGroupId,nodeGroupId,edgeState,nodeState){
+  const eg=document.getElementById(edgeGroupId),ng=document.getElementById(nodeGroupId);
+  if(!eg||!ng)return; eg.innerHTML='';ng.innerHTML='';
+  P_EDGES.forEach(e=>{
+    const [u,v,w]=e,a=P_NODES[u],b=P_NODES[v],key=[u,v].sort().join('');
+    const state=edgeState(key,e)||'';
+    const line=document.createElementNS(NS,'line');
+    line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);
+    line.setAttribute('class','pg-edge'+(state?' '+state:''));
+    eg.appendChild(line);
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    const label=document.createElementNS(NS,'text');
+    label.setAttribute('x',mx);label.setAttribute('y',my-9);label.setAttribute('class','pg-weight'+(state?' '+state:''));
+    label.textContent=w;eg.appendChild(label);
+  });
+  Object.keys(P_NODES).forEach(k=>{
+    const pt=P_NODES[k],g=document.createElementNS(NS,'g');
+    const state=nodeState(k)||'';
+    g.setAttribute('class','pg-node'+(state?' '+state:''));
+    g.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    const c=document.createElementNS(NS,'circle');c.setAttribute('r',24);
+    const t=document.createElementNS(NS,'text');t.setAttribute('dy','.35em');t.textContent=k;
+    g.append(c,t);ng.appendChild(g);
+  });
+}
+
+/* =========================================================
+   KRUSKAL — animated weighted graph + Union-Find
+   ========================================================= */
+const graphEdges=P_EDGES.map(e=>e.slice()).sort((a,b)=>a[2]-b[2]);
+let krSteps=[],krIndex=0,krTimer=null;
+function makeKruskalSteps(){
+  const parent={},rank={};Object.keys(P_NODES).forEach(v=>{parent[v]=v;rank[v]=0;});
+  function find(x){if(parent[x]!==x)parent[x]=find(parent[x]);return parent[x];}
+  function union(a,b){a=find(a);b=find(b);if(a===b)return false;if(rank[a]<rank[b])[a,b]=[b,a];parent[b]=a;if(rank[a]===rank[b])rank[a]++;return true;}
+  const selected=[],steps=[{selected:[],exam:null,cost:0,msg:'Edges are sorted by weight. Examine the lightest edge first.'}];let cost=0;
+  graphEdges.forEach(e=>{
+    const ok=union(e[0],e[1]);if(ok){selected.push(e);cost+=e[2];}
+    steps.push({selected:selected.map(x=>x.slice()),exam:e,cost,
+      msg:ok?`Accept <b>${e[0]}–${e[1]}</b> (weight ${e[2]}). They belong to different components, so this edge does not create a cycle.`:`Reject <b>${e[0]}–${e[1]}</b> (weight ${e[2]}). The vertices are already connected; adding this edge would create a cycle.`});
+  });
+  steps.push({selected:selected.map(x=>x.slice()),exam:null,cost,msg:`Finished! The minimum spanning tree has <b>${selected.length}</b> edges and total weight <b>${cost}</b>.`});
+  return steps;
+}
+function renderKruskal(){
+  const s=krSteps[krIndex],chosen=new Set(s.selected.map(e=>[e[0],e[1]].sort().join('')));
+  const exam=s.exam?[s.exam[0],s.exam[1]].sort().join(''):null;
+  drawAlgorithmGraph('krGraphEdges','krGraphNodes',(key)=>chosen.has(key)?'mst':key===exam?'chosen':'',(v)=>{
+    if(s.selected.some(e=>e.includes(v)))return 'in-tree';
+    return '';
+  });
+  document.getElementById('krEdges').innerHTML=graphEdges.map(e=>{
+    const key=[e[0],e[1]].sort().join(''),active=key===exam,accepted=chosen.has(key);
+    return `<span class="chip" style="border:1px solid ${active?'var(--md-attention)':accepted?'var(--md-tertiary)':'var(--md-outline-variant)'};padding:7px 10px;border-radius:20px">${e[0]}–${e[1]} · ${e[2]} ${accepted?'✓':active?'←':''}</span>`;
+  }).join('');
+  document.getElementById('krMST').innerHTML=s.selected.map(e=>`<li>${e[0]} — ${e[1]} : ${e[2]}</li>`).join('');
+  document.getElementById('krMsg').innerHTML=s.msg;
+  document.getElementById('krCount').textContent=s.selected.length;
+  document.getElementById('krCost').textContent=s.cost;
+  document.getElementById('krCounter').textContent=(krIndex+1)+' / '+krSteps.length;
+}
+function krPause(){if(krTimer){clearInterval(krTimer);krTimer=null;}document.getElementById('krPlay').textContent='Play';}
+function krStart(){krPause();krSteps=makeKruskalSteps();krIndex=0;renderKruskal();}
+function krPlay(){if(krTimer){krPause();return;}if(krIndex>=krSteps.length-1)krIndex=0;renderKruskal();document.getElementById('krPlay').textContent='Pause';krTimer=setInterval(()=>{if(krIndex>=krSteps.length-1){krPause();return;}krIndex++;renderKruskal();},+document.getElementById('krSpeed').value);}
+document.getElementById('krPrev').onclick=()=>{krPause();krIndex=Math.max(0,krIndex-1);renderKruskal();};
+document.getElementById('krNext').onclick=()=>{krPause();krIndex=Math.min(krSteps.length-1,krIndex+1);renderKruskal();};
+document.getElementById('krReset').onclick=krStart;document.getElementById('krPlay').onclick=krPlay;
+document.getElementById('krSpeed').oninput=()=>{if(krTimer){krPause();krPlay();}};krStart();
+
+/* =========================================================
+   DIJKSTRA — animated weighted graph + shortest path tree
+   ========================================================= */
+let djSteps=[],djIndex=0,djTimer=null;
+function makeDijkstraSteps(source){
+  const verts=Object.keys(P_NODES),dist={},prev={},done=new Set(),steps=[];
+  verts.forEach(v=>{dist[v]=Infinity;prev[v]=null;});dist[source]=0;
+  function snap(msg,active){steps.push({dist:{...dist},prev:{...prev},done:new Set(done),active,msg});}
+  snap(`Initialise: source <b>${source}</b> has distance 0. All other vertices begin at infinity.`,source);
+  while(done.size<verts.length){
+    let u=null;verts.forEach(v=>{if(!done.has(v)&&(u===null||dist[v]<dist[u]))u=v;});
+    if(u===null||dist[u]===Infinity)break;
+    done.add(u);const updates=[];
+    P_EDGES.forEach(e=>{let v=null;if(e[0]===u)v=e[1];else if(e[1]===u)v=e[0];
+      if(v&&!done.has(v)&&dist[u]+e[2]<dist[v]){const old=dist[v];dist[v]=dist[u]+e[2];prev[v]=u;updates.push(`${v}: ${old===Infinity?'∞':old} → ${dist[v]}`);}
+    });
+    snap(`Visit <b>${u}</b> (distance ${dist[u]}). ${updates.length?'Relaxed neighbours: '+updates.join(', ')+'.':'No neighbouring distance improved.'}`,u);
+  }
+  snap('All reachable vertices have been processed. The highlighted edges form the shortest-path tree.',null);
+  return steps;
+}
+function renderDijkstra(){
+  const s=djSteps[djIndex],verts=Object.keys(P_NODES),pathKeys=new Set();
+  Object.keys(s.prev).forEach(v=>{if(s.prev[v])pathKeys.add([v,s.prev[v]].sort().join(''));});
+  const active=s.active;
+  drawAlgorithmGraph('djGraphEdges','djGraphNodes',(key)=>pathKeys.has(key)?'mst':'',(v)=>v===active?'new':s.done.has(v)?'in-tree':'');
+  document.getElementById('djTable').innerHTML=verts.map(v=>`<div class="rule" style="display:grid;grid-template-columns:42px 1fr 1fr;gap:10px;border:1px solid ${active===v?'var(--md-attention)':'var(--md-outline-variant)'}"><b>${v}</b><span>Distance: <strong>${s.dist[v]===Infinity?'∞':s.dist[v]}</strong></span><span>Previous: ${s.prev[v]||'—'}</span><span>Status: ${s.done.has(v)?'Visited':'Unvisited'}</span></div>`).join('');
+  document.getElementById('djMsg').innerHTML=s.msg;
+  document.getElementById('djCounter').textContent=(djIndex+1)+' / '+djSteps.length;
+}
+function djPause(){if(djTimer){clearInterval(djTimer);djTimer=null;}document.getElementById('djPlay').textContent='Play';}
+function djStart(){
+  djPause();const src=(document.getElementById('djSource').value||'A').trim().toUpperCase();
+  if(!P_NODES[src]){document.getElementById('djMsg').textContent='Please enter a vertex from A to G.';return;}
+  djSteps=makeDijkstraSteps(src);djIndex=0;renderDijkstra();
+}
+function djPlay(){if(djTimer){djPause();return;}if(!djSteps.length)djStart();if(djIndex>=djSteps.length-1)djIndex=0;renderDijkstra();document.getElementById('djPlay').textContent='Pause';djTimer=setInterval(()=>{if(djIndex>=djSteps.length-1){djPause();return;}djIndex++;renderDijkstra();},+document.getElementById('djSpeed').value);}
+document.getElementById('djBuild').onclick=djStart;document.getElementById('djReset').onclick=djStart;
+document.getElementById('djPrev').onclick=()=>{djPause();djIndex=Math.max(0,djIndex-1);renderDijkstra();};
+document.getElementById('djNext').onclick=()=>{djPause();djIndex=Math.min(djSteps.length-1,djIndex+1);renderDijkstra();};
+document.getElementById('djPlay').onclick=djPlay;
+document.getElementById('djSpeed').oninput=()=>{if(djTimer){djPause();djPlay();}};djStart();
+
+/* =========================================================
+   COMPARE — Prim MST vs Kruskal MST vs Dijkstra SPT
+   ========================================================= */
+let cmpPrimSteps = [], cmpKrSteps = [], cmpDjSteps = [];
+let cmpIndex = 0, cmpMaxSteps = 0, cmpTimer = null;
+
+function edgeWeightMap(){
+  const map = {};
+  P_EDGES.forEach(function(e){
+    map[[e[0], e[1]].sort().join('')] = e[2];
+  });
+  return map;
+}
+const CMP_WEIGHT = edgeWeightMap();
+
+function djTreeStats(prev){
+  const keys = new Set();
+  let cost = 0;
+  Object.keys(prev).forEach(function(v){
+    if (prev[v]){
+      const k = [v, prev[v]].sort().join('');
+      if (!keys.has(k)){
+        keys.add(k);
+        cost += CMP_WEIGHT[k] || 0;
+      }
+    }
+  });
+  return { keys: keys, count: keys.size, cost: cost };
+}
+
+function renderCompare(){
+  if (!cmpMaxSteps) return;
+
+  const pIdx = Math.min(cmpIndex, cmpPrimSteps.length - 1);
+  const kIdx = Math.min(cmpIndex, cmpKrSteps.length - 1);
+  const dIdx = Math.min(cmpIndex, cmpDjSteps.length - 1);
+
+  const ps = cmpPrimSteps[pIdx];
+  const ks = cmpKrSteps[kIdx];
+  const ds = cmpDjSteps[dIdx];
+
+  // Prim render
+  const pMstKeys = new Set(ps.mst.map(function(e){ return [e[0], e[1]].sort().join(''); }));
+  const pChosenKey = ps.chosen ? [ps.chosen[0], ps.chosen[1]].sort().join('') : null;
+  drawAlgorithmGraph('cmpPrimEdges', 'cmpPrimNodes',
+    function(key){
+      if (key === pChosenKey) return 'chosen';
+      if (pMstKeys.has(key)) return 'mst';
+      return '';
+    },
+    function(v){
+      if (v === ps.added) return 'new';
+      if (ps.inTree.has(v)) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpPrimStep').textContent = (pIdx + 1) + ' / ' + cmpPrimSteps.length;
+  document.getElementById('cmpPrimCount').textContent = ps.mst.length;
+  document.getElementById('cmpPrimCost').textContent = ps.cost;
+  document.getElementById('cmpPrimMsg').innerHTML = ps.msg;
+
+  // Kruskal render
+  const kChosenKeys = new Set(ks.selected.map(function(e){ return [e[0], e[1]].sort().join(''); }));
+  const kExamKey = ks.exam ? [ks.exam[0], ks.exam[1]].sort().join('') : null;
+  drawAlgorithmGraph('cmpKrEdges', 'cmpKrNodes',
+    function(key){
+      if (kChosenKeys.has(key)) return 'mst';
+      if (key === kExamKey) return 'chosen';
+      return '';
+    },
+    function(v){
+      if (ks.selected.some(function(e){ return e[0] === v || e[1] === v; })) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpKrStep').textContent = (kIdx + 1) + ' / ' + cmpKrSteps.length;
+  document.getElementById('cmpKrCount').textContent = ks.selected.length;
+  document.getElementById('cmpKrCost').textContent = ks.cost;
+  document.getElementById('cmpKrMsg').innerHTML = ks.msg;
+
+  // Dijkstra render
+  const dStats = djTreeStats(ds.prev);
+  drawAlgorithmGraph('cmpDjEdges', 'cmpDjNodes',
+    function(key){ return dStats.keys.has(key) ? 'mst' : ''; },
+    function(v){
+      if (v === ds.active) return 'new';
+      if (ds.done.has(v)) return 'in-tree';
+      return '';
+    }
+  );
+  document.getElementById('cmpDjStep').textContent = (dIdx + 1) + ' / ' + cmpDjSteps.length;
+  document.getElementById('cmpDjCount').textContent = dStats.count;
+  document.getElementById('cmpDjCost').textContent = dStats.cost;
+  document.getElementById('cmpDjMsg').innerHTML = ds.msg;
+
+  // Global synchronized counter
+  document.getElementById('cmpCounter').textContent = (cmpIndex + 1) + ' / ' + cmpMaxSteps;
+}
+
+function updateCompareSummary(){
+  const pFinal = cmpPrimSteps[cmpPrimSteps.length - 1];
+  const kFinal = cmpKrSteps[cmpKrSteps.length - 1];
+  const dFinal = cmpDjSteps[cmpDjSteps.length - 1];
+  const dStats = djTreeStats(dFinal.prev);
+
+  document.getElementById('cmpSumPrimEdges').textContent = pFinal.mst.length;
+  document.getElementById('cmpSumPrimCost').textContent = pFinal.cost;
+  document.getElementById('cmpSumKrEdges').textContent = kFinal.selected.length;
+  document.getElementById('cmpSumKrCost').textContent = kFinal.cost;
+  document.getElementById('cmpSumDjEdges').textContent = dStats.count;
+  document.getElementById('cmpSumDjCost').textContent = dStats.cost;
+}
+
+function cmpPause(){
+  if (cmpTimer){ clearInterval(cmpTimer); cmpTimer = null; }
+  document.getElementById('cmpPlay').textContent = 'Play';
+}
+
+function cmpStart(){
+  cmpPause();
+  const src = document.getElementById('cmpSource').value || 'A';
+  cmpPrimSteps = buildPrimSteps(src);
+  cmpKrSteps = makeKruskalSteps();
+  cmpDjSteps = makeDijkstraSteps(src);
+  cmpMaxSteps = Math.max(cmpPrimSteps.length, cmpKrSteps.length, cmpDjSteps.length);
+  cmpIndex = 0;
+  updateCompareSummary();
+  renderCompare();
+}
+
+function cmpPlay(){
+  if (cmpTimer){ cmpPause(); return; }
+  if (!cmpMaxSteps) cmpStart();
+  if (cmpIndex >= cmpMaxSteps - 1){ cmpIndex = 0; renderCompare(); }
+  document.getElementById('cmpPlay').textContent = 'Pause';
+  cmpTimer = setInterval(function(){
+    if (cmpIndex >= cmpMaxSteps - 1){ cmpPause(); return; }
+    cmpIndex++;
+    renderCompare();
+  }, Number(document.getElementById('cmpSpeed').value));
+}
+
+document.getElementById('cmpSource').addEventListener('change', cmpStart);
+document.getElementById('cmpReset').addEventListener('click', cmpStart);
+document.getElementById('cmpPrev').addEventListener('click', function(){
+  cmpPause(); cmpIndex = Math.max(0, cmpIndex - 1); renderCompare();
+});
+document.getElementById('cmpNext').addEventListener('click', function(){
+  cmpPause(); cmpIndex = Math.min(cmpMaxSteps - 1, cmpIndex + 1); renderCompare();
+});
+document.getElementById('cmpPlay').addEventListener('click', cmpPlay);
+document.getElementById('cmpSpeed').addEventListener('input', function(){
+  if (cmpTimer){ cmpPause(); cmpPlay(); }
+});
+cmpStart();
+
+/* =========================================================
+   HASH TABLE — designed bucket grid + insertion trace
+   ========================================================= */
+function hashBase(k,n,method){
+  if(method==='mod10')return ((k%10)+10)%10%n;
+  if(method==='modn')return ((k%n)+n)%n;
+  if(method==='mid'){const sq=String(Math.abs(k*k)),width=Math.max(1,String(n-1).length),start=Math.max(0,Math.floor((sq.length-width)/2));return Number(sq.slice(start,start+width)||0)%n;}
+  const str=String(Math.abs(k)),chunk=Math.max(1,String(n-1).length);let sum=0;for(let i=0;i<str.length;i+=chunk)sum+=Number(str.slice(i,i+chunk));return sum%n;
+}
+function buildHash(){
+  const n=Math.max(2,Math.min(25,parseInt(document.getElementById('hashSize').value,10)||10));document.getElementById('hashSize').value=n;
+  const keys=(document.getElementById('hashKeys').value||'').split(/[,\s;]+/).filter(Boolean).map(Number).filter(Number.isFinite);
+  const method=document.getElementById('hashFunction').value,mode=document.getElementById('hashMode').value;
+  const table=Array.from({length:n},()=>mode==='chain'?[]:null),logs=[];
+  keys.forEach(k=>{
+    const h=hashBase(k,n,method);
+    if(mode==='chain'){table[h].push(k);logs.push({k,text:table[h].length>1?`Collision at index ${h}; ${k} appended to the chain.`:`${k} → h(${k}) = ${h}; stored in an empty bucket.`});return;}
+    let placed=false,idx=h;
+    for(let i=0;i<n;i++){
+      if(mode==='linear')idx=(h+i)%n;
+      else if(mode==='quadratic')idx=(h+i*i)%n;
+      else {const step=1+(Math.abs(k)%(n-1));idx=(h+i*step)%n;}
+      if(table[idx]===null){table[idx]=k;logs.push({k,text:`h(${k}) = ${h}; probe ${i+1} checks index ${idx} → inserted.`});placed=true;break;}
+    }
+    if(!placed)logs.push({k,text:`h(${k}) = ${h}; probe sequence exhausted — table slot not found.`});
+  });
+  document.getElementById('hashTable').innerHTML=`<div class="hash-grid">${table.map((v,i)=>{
+    const vals=mode==='chain'?v:(v===null?[]:[v]);
+    return `<div class="hash-cell"><div class="hash-cell-head"><span>INDEX</span><strong>${String(i).padStart(2,'0')}</strong></div><div class="hash-cell-body">${vals.length?vals.map((x,j)=>`${j?'<span class="hash-arrow">→</span>':''}<span class="hash-key">${x}</span>`).join(''):'<span class="hash-empty">EMPTY</span>'}</div></div>`;
+  }).join('')}</div>`;
+  document.getElementById('hashMsg').innerHTML=`<b>Insertion trace</b><div class="hash-trace">${logs.map((x,i)=>`<div class="hash-trace-item"><b>${i+1}. Key ${x.k}</b><br>${x.text}</div>`).join('')}</div><p style="margin:14px 0 0;color:var(--md-on-surface-variant)">Load factor: <b>${(keys.length/n).toFixed(2)}</b> · Expected average lookup: O(1) with a good hash function and controlled load factor.</p>`;
+}
+document.getElementById('hashBuild').onclick=buildHash;
+document.getElementById('hashReset').onclick=()=>{document.getElementById('hashKeys').value='';document.getElementById('hashTable').innerHTML='';document.getElementById('hashMsg').textContent='Enter keys and build a table.';};
+buildHash();
+
 </script>
 </body>
 </html>
