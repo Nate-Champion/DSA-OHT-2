@@ -677,6 +677,83 @@ input[type=range]::-moz-range-thumb{
 .hash-trace-item b{color:var(--md-tertiary)}
 @media(max-width:620px){.hash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ============================================================
+   SORTING VISUALISER
+   ============================================================ */
+.sort-algos{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sort-algo-btn[aria-pressed="true"]{
+  background:var(--md-primary-container);
+  color:var(--md-on-primary-container);
+  border-color:var(--md-primary);
+}
+.sort-stage{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:clamp(4px, 1vw, 10px);
+  height:clamp(220px, 34vh, 320px);
+  padding:28px 12px 10px;
+  border-radius:var(--r-sm);
+  background:var(--md-surface-container-lowest);
+  overflow-x:auto;
+}
+.sort-bar-wrap{
+  flex:1 1 0;
+  min-width:24px;
+  max-width:62px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  gap:6px;
+}
+.sort-bar-val{
+  font-family:'Roboto Mono',monospace;
+  font-size:12px;
+  font-weight:500;
+  color:var(--md-on-surface-variant);
+  font-variant-numeric:tabular-nums;
+  transition:color .2s;
+}
+.sort-bar{
+  width:100%;
+  min-height:10px;
+  border-radius:var(--r-sm) var(--r-sm) var(--r-xs) var(--r-xs);
+  background:var(--md-surface-container-highest);
+  border:1px solid var(--md-outline);
+  transition:height .28s cubic-bezier(.2,0,0,1), background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.sort-bar-idx{
+  font-family:'Roboto Mono',monospace;
+  font-size:10px;
+  color:var(--md-outline);
+  font-variant-numeric:tabular-nums;
+}
+.sort-bar-wrap.compare .sort-bar{
+  background:rgba(245,194,107,.24);
+  border-color:var(--md-attention);
+  box-shadow:0 0 12px rgba(245,194,107,.28);
+}
+.sort-bar-wrap.compare .sort-bar-val{color:var(--md-attention)}
+.sort-bar-wrap.swap .sort-bar{
+  background:rgba(255,180,171,.28);
+  border-color:var(--md-error);
+  box-shadow:0 0 12px rgba(255,180,171,.32);
+}
+.sort-bar-wrap.swap .sort-bar-val{color:var(--md-error)}
+.sort-bar-wrap.pivot .sort-bar{
+  background:rgba(195,199,255,.28);
+  border-color:var(--md-primary);
+  box-shadow:0 0 12px rgba(195,199,255,.32);
+}
+.sort-bar-wrap.pivot .sort-bar-val{color:var(--md-primary)}
+.sort-bar-wrap.sorted .sort-bar{
+  background:rgba(111,247,228,.22);
+  border-color:var(--md-tertiary);
+}
+.sort-bar-wrap.sorted .sort-bar-val{color:var(--md-tertiary)}
+
 </style>
 </head>
 <body>
@@ -685,7 +762,7 @@ input[type=range]::-moz-range-thumb{
   <!-- ===================== APP BAR ===================== -->
   <header class="appbar">
     <h1>Trees &amp; Algorithms</h1>
-    <p>Binary trees · BST · AVL · Red–Black · Prim · Kruskal · Dijkstra · Compare · Hashing</p>
+    <p>Binary trees · BST · AVL · Red–Black · Prim · Kruskal · Dijkstra · Compare · Hashing · Sorting (Quick · Bubble · Insertion · Selection)</p>
   </header>
 
   <!-- ===================== TABS ===================== -->
@@ -698,6 +775,7 @@ input[type=range]::-moz-range-thumb{
     <button class="m3-tab" role="tab" aria-selected="false" data-tab="dijkstra">Dijkstra</button>
     <button class="m3-tab" role="tab" aria-selected="false" data-tab="compare">Compare</button>
     <button class="m3-tab" role="tab" aria-selected="false" data-tab="hashing">Hashing</button>
+    <button class="m3-tab" role="tab" aria-selected="false" data-tab="sorting">Sorting</button>
   </nav>
 
   <main>
@@ -1291,6 +1369,90 @@ input[type=range]::-moz-range-thumb{
         <div class="rule"><b>Linear probing</b>Try h(k), h(k)+1, h(k)+2, … (mod n). Simple, but can cause primary clustering.</div>
         <div class="rule"><b>Quadratic probing</b>Try h(k)+i² (mod n). It reduces primary clustering, though a probe sequence may not visit every slot.</div>
         <div class="rule"><b>Double hashing</b>Use a second hash function as the step size: (h₁(k)+i·h₂(k)) mod n.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 9 — SORTING -->
+  <section class="panel" id="panel-sorting">
+    <div class="m3-card">
+      <h2 class="card-title">Sorting algorithm visualiser</h2>
+      <div class="row">
+        <label class="m3-field">
+          <input type="text" id="sortInput" placeholder=" " value="38, 12, 54, 7, 29, 46, 18, 63, 21" />
+          <span class="field-label">Numbers (comma-separated)</span>
+        </label>
+        <button class="m3-btn m3-btn--filled" id="sortBuild">Build</button>
+        <button class="m3-btn m3-btn--tonal" id="sortRandom">Randomize</button>
+        <button class="m3-btn m3-btn--text" id="sortReset">Reset</button>
+      </div>
+      <div class="sort-algos" role="group" aria-label="Sorting algorithm selector">
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="bubble" aria-pressed="true">Bubble Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="selection" aria-pressed="false">Selection Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="insertion" aria-pressed="false">Insertion Sort</button>
+        <button class="m3-btn m3-btn--outlined sort-algo-btn" data-sort="quick" aria-pressed="false">Quick Sort</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="m3-btn m3-btn--outlined" id="sortPrev">Prev</button>
+        <button class="m3-btn m3-btn--filled" id="sortPlay">Play</button>
+        <button class="m3-btn m3-btn--outlined" id="sortNext">Next</button>
+        <span class="counter" id="sortCounter">0 / 0</span>
+        <label class="speed">Speed
+          <input type="range" id="sortSpeed" min="180" max="2000" step="40" value="780" />
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="m3-card viz">
+        <div class="sort-stage" id="sortStage" aria-live="polite"></div>
+        <div class="legend">
+          <span><i style="background:#33353A;border:1px solid #8E9099"></i>Unsorted</span>
+          <span><i style="background:#F5C26B"></i>Comparing</span>
+          <span><i style="background:#FFB4AB"></i>Swapping / Overwriting</span>
+          <span><i style="background:#C3C7FF"></i>Pivot / Current Min / Key</span>
+          <span><i style="background:#6FF7E4"></i>Sorted</span>
+        </div>
+      </div>
+
+      <div class="m3-card">
+        <span class="section-label">What's happening</span>
+        <div class="m3-banner" id="sortMsg">Build an array and press <b>Play</b> to start.</div>
+        <div class="stat-row">
+          <div class="stat"><span>Comparisons</span><strong id="sortCmp">0</strong></div>
+          <div class="stat"><span>Swaps / Writes</span><strong id="sortSwaps">0</strong></div>
+          <div class="stat"><span>Array size</span><strong id="sortSize">0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m3-card">
+      <span class="section-label">Sorting concepts &amp; complexity</span>
+      <div class="rules">
+        <div class="rule">
+          <b>Bubble Sort</b>
+          Repeatedly steps through the array, compares adjacent elements, and swaps them if they are out of order. Each pass bubbles the largest unsorted value to the end.<br><br>
+          <strong>Time:</strong> Best <em>O(n)</em> · Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> Yes
+        </div>
+        <div class="rule">
+          <b>Selection Sort</b>
+          Divides the array into a sorted left side and an unsorted right side. On each pass it scans the unsorted portion for the minimum element and swaps it into position.<br><br>
+          <strong>Time:</strong> Best/Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> No
+        </div>
+        <div class="rule">
+          <b>Insertion Sort</b>
+          Builds the sorted array one item at a time by taking the next <em>key</em> element and shifting larger sorted elements one slot right until the key fits into place.<br><br>
+          <strong>Time:</strong> Best <em>O(n)</em> · Avg/Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(1)</em> · <strong>Stable:</strong> Yes
+        </div>
+        <div class="rule">
+          <b>Quick Sort · Lomuto Partition</b>
+          Picks the last element as the <em>pivot</em>, partitions smaller-or-equal values to the left and larger values to the right, places the pivot in its final slot, and recurses on both subarrays.<br><br>
+          <strong>Time:</strong> Best/Avg <em>O(n log n)</em> · Worst <em>O(n²)</em><br>
+          <strong>Space:</strong> <em>O(log n)</em> · <strong>Stable:</strong> No
+        </div>
       </div>
     </div>
   </section>
@@ -2817,6 +2979,323 @@ function buildHash(){
 document.getElementById('hashBuild').onclick=buildHash;
 document.getElementById('hashReset').onclick=()=>{document.getElementById('hashKeys').value='';document.getElementById('hashTable').innerHTML='';document.getElementById('hashMsg').textContent='Enter keys and build a table.';};
 buildHash();
+
+/* =========================================================
+   SORTING VISUALISER — Bubble, Selection, Insertion, Quick
+   ========================================================= */
+const sortInputEl  = document.getElementById('sortInput');
+const sortStageEl  = document.getElementById('sortStage');
+const sortMsgEl    = document.getElementById('sortMsg');
+const sortCmpEl    = document.getElementById('sortCmp');
+const sortSwapsEl  = document.getElementById('sortSwaps');
+const sortSizeEl   = document.getElementById('sortSize');
+const sortCounterEl= document.getElementById('sortCounter');
+const sortPlayBtn  = document.getElementById('sortPlay');
+const sortSpeedEl  = document.getElementById('sortSpeed');
+
+let sortAlgo = 'bubble';
+let sortSteps = [];
+let sortIndex = 0;
+let sortTimer = null;
+
+function makeSortSnap(arr, opts){
+  opts = opts || {};
+  return {
+    arr: arr.slice(),
+    compare: new Set(opts.compare || []),
+    swap: new Set(opts.swap || []),
+    pivot: new Set(opts.pivot || []),
+    sorted: new Set(opts.sorted || []),
+    comparisons: opts.comparisons || 0,
+    swaps: opts.swaps || 0,
+    msg: opts.msg || ''
+  };
+}
+
+function generateBubbleSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Bubble Sort</b> on <b>' + a.join(', ') + '</b>. Adjacent pairs will be compared and swapped when out of order.' }));
+  for (let i = 0; i < n - 1; i++){
+    let swapped = false;
+    for (let j = 0; j < n - 1 - i; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        compare: [j, j + 1], sorted, comparisons, swaps,
+        msg: 'Compare index <b>' + j + '</b> (<b>' + a[j] + '</b>) with index <b>' + (j + 1) + '</b> (<b>' + a[j + 1] + '</b>).'
+      }));
+      if (a[j] > a[j + 1]){
+        const tmp = a[j]; a[j] = a[j + 1]; a[j + 1] = tmp;
+        swaps++; swapped = true;
+        steps.push(makeSortSnap(a, {
+          swap: [j, j + 1], sorted, comparisons, swaps,
+          msg: 'Swap <b>' + a[j + 1] + '</b> and <b>' + a[j] + '</b> so the larger value moves right.'
+        }));
+      }
+    }
+    sorted.add(n - 1 - i);
+    steps.push(makeSortSnap(a, {
+      sorted, comparisons, swaps,
+      msg: 'Pass ' + (i + 1) + ' complete — value <b>' + a[n - 1 - i] + '</b> is now locked at index <b>' + (n - 1 - i) + '</b>.'
+    }));
+    if (!swapped){
+      for (let k = 0; k < n - 1 - i; k++) sorted.add(k);
+      steps.push(makeSortSnap(a, {
+        sorted, comparisons, swaps,
+        msg: 'No swaps occurred in this pass — array is already sorted early!'
+      }));
+      return steps;
+    }
+  }
+  sorted.add(0);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Bubble Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateSelectionSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Selection Sort</b> on <b>' + a.join(', ') + '</b>. Each pass finds the minimum in the unsorted tail.' }));
+  for (let i = 0; i < n - 1; i++){
+    let minIdx = i;
+    steps.push(makeSortSnap(a, {
+      pivot: [minIdx], sorted, comparisons, swaps,
+      msg: 'Pass ' + (i + 1) + ': assume index <b>' + minIdx + '</b> (<b>' + a[minIdx] + '</b>) is the current minimum.'
+    }));
+    for (let j = i + 1; j < n; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [minIdx], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare candidate index <b>' + j + '</b> (<b>' + a[j] + '</b>) with current minimum <b>' + a[minIdx] + '</b>.'
+      }));
+      if (a[j] < a[minIdx]){
+        minIdx = j;
+        steps.push(makeSortSnap(a, {
+          pivot: [minIdx], sorted, comparisons, swaps,
+          msg: 'New minimum found at index <b>' + minIdx + '</b> (<b>' + a[minIdx] + '</b>).'
+        }));
+      }
+    }
+    if (minIdx !== i){
+      const tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;
+      swaps++;
+      steps.push(makeSortSnap(a, {
+        swap: [i, minIdx], sorted, comparisons, swaps,
+        msg: 'Swap minimum <b>' + a[i] + '</b> into index <b>' + i + '</b> (swapped with <b>' + a[minIdx] + '</b>).'
+      }));
+    }
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      sorted, comparisons, swaps,
+      msg: 'Index <b>' + i + '</b> (<b>' + a[i] + '</b>) is now in its final sorted position.'
+    }));
+  }
+  sorted.add(n - 1);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Selection Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateInsertionSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set([0]), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Insertion Sort</b> on <b>' + a.join(', ') + '</b>. Index 0 begins as a sorted subarray of length 1.' }));
+  for (let i = 1; i < n; i++){
+    const key = a[i];
+    let j = i - 1;
+    steps.push(makeSortSnap(a, {
+      pivot: [i], sorted, comparisons, swaps,
+      msg: 'Pick <b>key = ' + key + '</b> at index <b>' + i + '</b> to insert into the sorted left section.'
+    }));
+    while (j >= 0){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [j + 1], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare key <b>' + key + '</b> with index <b>' + j + '</b> (<b>' + a[j] + '</b>).'
+      }));
+      if (a[j] > key){
+        a[j + 1] = a[j];
+        swaps++;
+        steps.push(makeSortSnap(a, {
+          swap: [j, j + 1], sorted, comparisons, swaps,
+          msg: 'Shift <b>' + a[j] + '</b> right from index <b>' + j + '</b> to index <b>' + (j + 1) + '</b>.'
+        }));
+        j--;
+      } else {
+        break;
+      }
+    }
+    a[j + 1] = key;
+    swaps++;
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      pivot: [j + 1], sorted, comparisons, swaps,
+      msg: 'Place key <b>' + key + '</b> at index <b>' + (j + 1) + '</b>. Indices 0–' + i + ' are now sorted.'
+    }));
+  }
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Insertion Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function generateQuickSteps(input){
+  const a = input.slice(), n = a.length, sorted = new Set(), steps = [];
+  let comparisons = 0, swaps = 0;
+  steps.push(makeSortSnap(a, { comparisons, swaps, sorted, msg: 'Starting <b>Quick Sort</b> (Lomuto partition) on <b>' + a.join(', ') + '</b>.' }));
+
+  function partition(low, high){
+    const pivotVal = a[high];
+    let i = low;
+    steps.push(makeSortSnap(a, {
+      pivot: [high], sorted, comparisons, swaps,
+      msg: 'Partitioning indices <b>' + low + '–' + high + '</b> with pivot <b>' + pivotVal + '</b> (at index ' + high + ').'
+    }));
+    for (let j = low; j < high; j++){
+      comparisons++;
+      steps.push(makeSortSnap(a, {
+        pivot: [high], compare: [j], sorted, comparisons, swaps,
+        msg: 'Compare index <b>' + j + '</b> (<b>' + a[j] + '</b>) with pivot <b>' + pivotVal + '</b>.'
+      }));
+      if (a[j] <= pivotVal){
+        if (i !== j){
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+          swaps++;
+          steps.push(makeSortSnap(a, {
+            pivot: [high], swap: [i, j], sorted, comparisons, swaps,
+            msg: '<b>' + a[i] + '</b> ≤ pivot → swap index <b>' + i + '</b> and index <b>' + j + '</b>.'
+          }));
+        }
+        i++;
+      }
+    }
+    if (i !== high){
+      const tmp = a[i]; a[i] = a[high]; a[high] = tmp;
+      swaps++;
+    }
+    sorted.add(i);
+    steps.push(makeSortSnap(a, {
+      pivot: [i], swap: i !== high ? [i, high] : [], sorted, comparisons, swaps,
+      msg: 'Pivot <b>' + pivotVal + '</b> placed in its final sorted slot at index <b>' + i + '</b>.'
+    }));
+    return i;
+  }
+
+  function qs(low, high){
+    if (low < high){
+      const p = partition(low, high);
+      qs(low, p - 1);
+      qs(p + 1, high);
+    } else if (low === high){
+      sorted.add(low);
+    }
+  }
+
+  qs(0, n - 1);
+  steps.push(makeSortSnap(a, { sorted, comparisons, swaps, msg: '✅ <b>Quick Sort</b> complete! Sorted array: <b>' + a.join(', ') + '</b>.' }));
+  return steps;
+}
+
+function renderSortStep(){
+  if (!sortSteps.length){
+    sortStageEl.innerHTML = '<span style="color:var(--md-on-surface-variant);align-self:center;font-size:13px">Enter numbers and click Build.</span>';
+    sortCounterEl.textContent = '0 / 0';
+    sortCmpEl.textContent = '0';
+    sortSwapsEl.textContent = '0';
+    sortSizeEl.textContent = '0';
+    return;
+  }
+  const s = sortSteps[sortIndex];
+  const maxVal = Math.max(1, ...s.arr.map(function(v){ return Math.abs(v); }));
+  sortStageEl.innerHTML = s.arr.map(function(v, idx){
+    const pct = Math.max(8, Math.round((Math.abs(v) / maxVal) * 86));
+    let cls = 'sort-bar-wrap';
+    if (s.swap.has(idx)) cls += ' swap';
+    else if (s.compare.has(idx)) cls += ' compare';
+    else if (s.pivot.has(idx)) cls += ' pivot';
+    else if (s.sorted.has(idx)) cls += ' sorted';
+    return '<div class="' + cls + '">' +
+      '<span class="sort-bar-val">' + v + '</span>' +
+      '<div class="sort-bar" style="height:' + pct + '%"></div>' +
+      '<span class="sort-bar-idx">' + idx + '</span>' +
+    '</div>';
+  }).join('');
+
+  sortMsgEl.innerHTML = s.msg;
+  sortCmpEl.textContent = s.comparisons;
+  sortSwapsEl.textContent = s.swaps;
+  sortSizeEl.textContent = s.arr.length;
+  sortCounterEl.textContent = (sortIndex + 1) + ' / ' + sortSteps.length;
+}
+
+function sortPause(){
+  if (sortTimer){ clearInterval(sortTimer); sortTimer = null; }
+  sortPlayBtn.textContent = 'Play';
+}
+
+function buildSort(){
+  sortPause();
+  const vals = parseNums(sortInputEl.value).slice(0, 18);
+  if (!vals.length){
+    sortSteps = [];
+    sortIndex = 0;
+    sortMsgEl.textContent = 'Please enter at least one number.';
+    renderSortStep();
+    return;
+  }
+  if (sortAlgo === 'bubble') sortSteps = generateBubbleSteps(vals);
+  else if (sortAlgo === 'selection') sortSteps = generateSelectionSteps(vals);
+  else if (sortAlgo === 'insertion') sortSteps = generateInsertionSteps(vals);
+  else sortSteps = generateQuickSteps(vals);
+  sortIndex = 0;
+  renderSortStep();
+}
+
+function sortPlay(){
+  if (sortTimer){ sortPause(); return; }
+  if (!sortSteps.length) buildSort();
+  if (!sortSteps.length) return;
+  if (sortIndex >= sortSteps.length - 1){ sortIndex = 0; renderSortStep(); }
+  sortPlayBtn.textContent = 'Pause';
+  sortTimer = setInterval(function(){
+    if (sortIndex >= sortSteps.length - 1){ sortPause(); return; }
+    sortIndex++;
+    renderSortStep();
+  }, Number(sortSpeedEl.value));
+}
+
+document.querySelectorAll('.sort-algo-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    sortAlgo = btn.dataset.sort;
+    document.querySelectorAll('.sort-algo-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    buildSort();
+  });
+});
+document.getElementById('sortBuild').addEventListener('click', buildSort);
+document.getElementById('sortRandom').addEventListener('click', function(){
+  const len = 8 + Math.floor(Math.random() * 5);
+  const nums = Array.from({ length: len }, function(){ return 5 + Math.floor(Math.random() * 95); });
+  sortInputEl.value = nums.join(', ');
+  buildSort();
+});
+document.getElementById('sortReset').addEventListener('click', function(){
+  sortPause();
+  sortIndex = 0;
+  renderSortStep();
+});
+document.getElementById('sortPrev').addEventListener('click', function(){
+  sortPause();
+  sortIndex = Math.max(0, sortIndex - 1);
+  renderSortStep();
+});
+document.getElementById('sortNext').addEventListener('click', function(){
+  sortPause();
+  sortIndex = Math.min(sortSteps.length - 1, sortIndex + 1);
+  renderSortStep();
+});
+sortPlayBtn.addEventListener('click', sortPlay);
+sortSpeedEl.addEventListener('input', function(){ if (sortTimer){ sortPause(); sortPlay(); } });
+sortInputEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') buildSort(); });
+buildSort();
 
 </script>
 </body>
